@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useMemo } from "react";
 import { motion } from "motion/react";
 import { NavBrand } from "./NavBrand";
 import { NavLinks } from "./NavLinks";
@@ -39,7 +39,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const toggleButtonRef = useRef<HTMLButtonElement | null>(null);
 
-  const sectionIds = items.map((item) => item.id);
+  const sectionIds = useMemo(() => items.map((item) => item.id), [items]);
   const { activeSection, scrollToSection } = useScrollSpy(sectionIds, {
     offset: 90,
   });

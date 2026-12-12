@@ -4,18 +4,27 @@ import { useEffect, useState, useRef, useCallback } from "react";
 
 export interface ScrollSpyOptions {
   offset?: number;
-  threshold?: number;
+  threshold?: number | number[];
   rootMargin?: string;
 }
+
+const DEFAULT_THRESHOLD = [0, 0.02, 0.05, 0.1, 0.25, 0.5];
 
 export function useScrollSpy(
   sectionIds: string[],
   options: ScrollSpyOptions = {}
 ) {
-  const { offset = 100, rootMargin = "-20% 0px -70% 0px" } = options;
+  const {
+    offset = 100,
+    threshold = DEFAULT_THRESHOLD,
+    rootMargin = "-96px 0px -55% 0px",
+  } = options;
+
   const [activeSection, setActiveSection] = useState<string>(sectionIds[0] || "");
   const isProgrammaticScroll = useRef(false);
-  const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const scrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const idsKey = sectionIds.join(",");
+  const thresholdKey = Array.isArray(threshold) ? threshold.join(",") : String(threshold);
 
   // Smooth scroll handler that compensates for floating navbar height
   const scrollToSection = useCallback(
@@ -39,7 +48,7 @@ export function useScrollSpy(
         behavior: "smooth",
       });
 
-      // Unlock manual scroll spy after scroll animation finishes (~800ms)
+      // Unlock manual scroll spy after scroll animation finishes
       scrollTimeoutRef.current = setTimeout(() => {
         isProgrammaticScroll.current = false;
       }, 850);
@@ -48,64 +57,101 @@ export function useScrollSpy(
   );
 
   useEffect(() => {
-    if (typeof window === "undefined" || sectionIds.length === 0) return;
+    const ids = idsKey ? idsKey.split(",") : [];
+    if (typeof window === "undefined" || ids.length === 0) return;
 
-    // IntersectionObserver implementation for smooth, battery-friendly tracking
-    const observerCallback: IntersectionObserverCallback = (entries) => {
-      if (isProgrammaticScroll.current) return;
+    const visibleIds = new Set<string>();
+    let rafId: number | null = null;
 
-      const visibleEntries = entries.filter((entry) => entry.isIntersecting);
-      if (visibleEntries.length > 0) {
-        const bestEntry = visibleEntries.reduce((prev, current) =>
-          current.intersectionRatio > prev.intersectionRatio ? current : prev
-        );
-        setActiveSection(bestEntry.target.id);
-      }
-    };
-
-    const observer = new IntersectionObserver(observerCallback, {
-      rootMargin,
-      threshold: [0.1, 0.3, 0.5, 0.8],
-    });
-
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) {
-        observer.observe(el);
-      }
-    });
-
-    // Fallback scroll listener for top/bottom edge cases
-    const handleScroll = () => {
+    const resolveActiveSection = () => {
       if (isProgrammaticScroll.current) return;
 
       const scrollY = window.scrollY;
       const scrollHeight = document.documentElement.scrollHeight;
       const clientHeight = document.documentElement.clientHeight;
 
-      // If scrolled to top
-      if (scrollY < 50 && sectionIds.length > 0) {
-        setActiveSection(sectionIds[0]);
+      if (scrollY < 50) {
+        setActiveSection(ids[0]);
         return;
       }
 
-      // If scrolled to very bottom, activate the last section
-      if (scrollY + clientHeight >= scrollHeight - 50 && sectionIds.length > 0) {
-        setActiveSection(sectionIds[sectionIds.length - 1]);
+      if (scrollY + clientHeight >= scrollHeight - 50) {
+        setActiveSection(ids[ids.length - 1]);
         return;
+      }
+
+      const activationLine = Math.max(offset + 48, clientHeight * 0.35);
+
+      // Prefer sections currently intersecting the IntersectionObserver focus band
+      const intersectingOrdered = ids.filter((id) => visibleIds.has(id));
+      const candidates = intersectingOrdered.length > 0 ? intersectingOrdered : ids;
+
+      let matchedId: string | null = null;
+      for (const id of candidates) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= activationLine && rect.bottom > offset) {
+          matchedId = id;
+        }
+      }
+
+      if (matchedId) {
+        setActiveSection(matchedId);
+      } else if (intersectingOrdered.length > 0) {
+        setActiveSection(intersectingOrdered[0]);
       }
     };
 
+    const observerCallback: IntersectionObserverCallback = (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          visibleIds.add(entry.target.id);
+        } else {
+          visibleIds.delete(entry.target.id);
+        }
+      }
+      resolveActiveSection();
+    };
+
+    const parsedThreshold = thresholdKey.includes(",")
+      ? thresholdKey.split(",").map(Number)
+      : Number(thresholdKey);
+
+    const observer = new IntersectionObserver(observerCallback, {
+      rootMargin,
+      threshold: parsedThreshold,
+    });
+
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        observer.observe(el);
+      }
+    });
+
+    const handleScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        resolveActiveSection();
+      });
+    };
+
     window.addEventListener("scroll", handleScroll, { passive: true });
+    resolveActiveSection();
 
     return () => {
       observer.disconnect();
       window.removeEventListener("scroll", handleScroll);
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
       if (scrollTimeoutRef.current) {
         clearTimeout(scrollTimeoutRef.current);
       }
     };
-  }, [sectionIds, rootMargin]);
+  }, [idsKey, offset, rootMargin, thresholdKey]);
 
   return { activeSection, scrollToSection, setActiveSection };
 }

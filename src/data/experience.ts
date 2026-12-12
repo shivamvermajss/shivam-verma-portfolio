@@ -1,20 +1,23 @@
+export interface ExperienceMetric {
+  value: string;
+  label: string;
+  description: string;
+}
+
 export interface ExperienceItem {
   id: string;
   company: string;
   companyMonogram: string;
   role: string;
-  type: string;
+  type?: string;
   location: string;
   startDate: string;
   endDate: string;
   period: string;
+  isCurrent?: boolean;
   summary: string;
   responsibilities: string[];
-  metrics: {
-    value: string;
-    label: string;
-    description: string;
-  }[];
+  metrics?: ExperienceMetric[];
   technologies: string[];
   isFeatured?: boolean;
 }
@@ -48,48 +51,74 @@ export interface ProgressMarker {
 
 /**
  * SINGLE SOURCE OF TRUTH: EXPERIENCE DATA
- * Strictly sourced from uploaded resume.
+ * Reverse chronological order (most recent first).
  */
 export const experienceData: ExperienceItem[] = [
+  {
+    id: "uxdlab",
+    company: "UXDLab",
+    companyMonogram: "UX",
+    role: "Full Stack Developer Intern",
+    location: "Noida, U.P.",
+    startDate: "August 2026",
+    endDate: "Present",
+    period: "Aug 2026 – Present",
+    isCurrent: true,
+    summary:
+      "Developing responsive full-stack web applications and scalable component-based interfaces with real-time workflows, authentication, and role-based access control.",
+    responsibilities: [
+      "Developed responsive web interfaces using React.js, TypeScript, Tailwind CSS, and modular UI components.",
+      "Integrated REST APIs and Firebase for dynamic data fetching, CRUD operations, and real-time application workflows.",
+      "Implemented authentication, role-based access control (RBAC), search, filtering, pagination, and form-based features across web applications.",
+      "Debugged and optimized frontend-backend integrations while maintaining scalable component-based architecture.",
+    ],
+    technologies: [
+      "React.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Firebase",
+      "REST APIs",
+      "Node.js",
+      "MongoDB",
+    ],
+    isFeatured: true,
+  },
   {
     id: "smartbridge-smartinternz",
     company: "SmartBridge & SmartInternz",
     companyMonogram: "SB",
     role: "Full Stack Developer Intern",
-    type: "MERN",
     location: "Remote",
     startDate: "September 2025",
-    endDate: "October 2025",
-    period: "Sep 2025 — Oct 2025",
+    endDate: "November 2025",
+    period: "Sep 2025 – Nov 2025",
+    isCurrent: false,
     summary:
-      "Developed full-stack web applications using the MERN stack, with focus on scalable RESTful APIs, secure JWT authentication, backend query optimization, and application performance.",
+      "Developed full-stack web applications using the MERN stack, focusing on scalable RESTful APIs, secure JWT authentication, and backend query optimization.",
     responsibilities: [
-      "Developed full-stack web applications using the MERN stack.",
-      "Improved overall application performance by 25%.",
-      "Designed and implemented RESTful APIs for authentication, data flow, and backend operations.",
-      "Implemented JWT-based authentication and authorization for 100+ users.",
-      "Collaborated on real-world projects adhering to production workflows.",
-      "Optimized backend logic and reduced response time by 30%.",
+      "Designed and implemented RESTful APIs handling user authentication, data flow, and backend operations efficiently.",
+      "Implemented JWT-based authentication and authorization ensuring secure access for 100+ users.",
+      "Collaborated on real-world full-stack projects and optimized backend logic, reducing response latency by 30%.",
     ],
     metrics: [
       {
         value: "25%",
-        label: "Performance Boost",
-        description: "Application performance improvement",
+        label: "Application Performance",
+        description: "Frontend & API optimization",
       },
       {
         value: "100+",
-        label: "Users Supported",
-        description: "Secured via JWT-based authentication",
+        label: "Authenticated Users",
+        description: "Secured via JWT & RBAC",
       },
       {
         value: "30%",
-        label: "Response Latency",
-        description: "Backend response-time reduction",
+        label: "Faster API Responses",
+        description: "Backend logic & query tuning",
       },
     ],
-    technologies: ["React", "Node.js", "Express.js", "MongoDB", "JWT", "REST APIs", "MERN"],
-    isFeatured: true,
+    technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "REST APIs"],
+    isFeatured: false,
   },
 ];
 
@@ -145,17 +174,17 @@ export const educationData: EducationItem[] = [
 export const progressMarkers: ProgressMarker[] = [
   {
     id: "pm-1",
-    title: "B.Tech in Computer Science",
-    subtitle: "JSS Academy of Technical Education · 7.77 CGPA",
-    category: "education",
-    period: "2023 — 2026",
+    title: "Full Stack Developer Intern",
+    subtitle: "UXDLab · React, TypeScript, Firebase & REST APIs",
+    category: "experience",
+    period: "Aug 2026 – Present",
   },
   {
     id: "pm-2",
-    title: "Full Stack Developer Intern (MERN)",
+    title: "Full Stack Developer Intern",
     subtitle: "SmartBridge & SmartInternz · Production APIs & Auth",
     category: "experience",
-    period: "Sep — Oct 2025",
+    period: "Sep – Nov 2025",
   },
   {
     id: "pm-3",

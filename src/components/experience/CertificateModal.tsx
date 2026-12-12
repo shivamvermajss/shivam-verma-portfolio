@@ -132,24 +132,24 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
             <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-white/[0.08] shrink-0 bg-white/[0.02]">
               <div className="flex flex-wrap items-center gap-2.5 min-w-0 pr-3">
                 {/* Verified Status Pill */}
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 shrink-0 shadow-[0_0_10px_rgba(34,197,94,0.12)]">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-sans bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 shrink-0 shadow-[0_0_10px_rgba(34,197,94,0.12)]">
                   <span className="relative flex h-2 w-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
                   </span>
-                  <span className="font-semibold tracking-wider">VERIFIED CREDENTIAL</span>
+                  <span className="font-semibold tracking-wide">Verified Credential</span>
                 </span>
 
                 {/* Organization Label */}
-                <span className="font-mono text-xs font-bold text-indigo-300 tracking-wider uppercase truncate">
+                <span className="font-sans text-xs font-semibold text-indigo-300 tracking-wide truncate">
                   {credential.issuerShort || credential.issuer}
                 </span>
 
                 {/* Featured Indicator */}
                 {isFeatured && (
-                  <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-mono bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                  <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-sans font-medium bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
                     <Sparkles className="w-3 h-3 text-indigo-400" />
-                    FEATURED
+                    Featured
                   </span>
                 )}
               </div>
@@ -175,7 +175,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
                     {isLoadingDoc && (
                       <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2.5 bg-[#070709]/90 backdrop-blur-sm">
                         <Loader2 className="w-7 h-7 text-indigo-400 animate-spin" />
-                        <span className="text-xs font-mono text-[#A1A1AA]">
+                        <span className="text-xs font-sans text-[#A1A1AA]">
                           Loading authenticated credential document...
                         </span>
                       </div>
@@ -198,7 +198,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
                         href={credential.fileUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono bg-[#0D0D14]/90 hover:bg-[#181824] text-indigo-300 hover:text-white border border-white/[0.12] transition-colors shadow-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-sans font-medium bg-[#0D0D14]/90 hover:bg-[#181824] text-indigo-300 hover:text-white border border-white/[0.12] transition-colors shadow-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                         aria-label="Open certificate PDF in a new browser tab"
                       >
                         <ExternalLink className="w-3.5 h-3.5 text-indigo-400" />
@@ -246,7 +246,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
                     {credential.title}
                   </h3>
 
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-mono text-[#A1A1AA]">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-sans text-[#A1A1AA]">
                     <span className="flex items-center gap-1.5 text-indigo-300">
                       <FileText className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
                       <span>{credential.type}</span>
@@ -265,13 +265,13 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
                   </div>
                 </div>
 
-                {/* Related Experience Visual Link (SmartBridge & SmartInternz) */}
+                {/* Related Experience Visual Link */}
                 {credential.relatedExperienceId && (
-                  <div className="p-3 rounded-xl bg-indigo-950/30 border border-indigo-500/25 flex items-center gap-2.5 text-xs font-mono text-indigo-200">
+                  <div className="p-3 rounded-xl bg-indigo-950/30 border border-indigo-500/25 flex items-center gap-2.5 text-xs font-sans text-indigo-200">
                     <Link2 className="w-4 h-4 text-indigo-400 shrink-0" />
                     <div className="truncate">
-                      <span className="text-[10px] text-[#A1A1AA] uppercase tracking-wider block">
-                        RELATED EXPERIENCE TIMELINE
+                      <span className="text-[11px] text-[#A1A1AA] uppercase tracking-wider block">
+                        Related Experience
                       </span>
                       <span className="font-semibold text-indigo-300">
                         {credential.issuer} · {credential.relatedExperienceRole || "Full Stack Developer Intern"}
@@ -283,14 +283,14 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
                 {/* Verified Competencies */}
                 {competencies.length > 0 && (
                   <div className="space-y-2">
-                    <div className="text-[11px] font-mono text-[#A1A1AA] uppercase tracking-wider font-semibold">
-                      DOCUMENTED COMPETENCIES & TOPICS
+                    <div className="text-xs font-sans text-[#A1A1AA] uppercase tracking-wider font-semibold">
+                      Documented Competencies
                     </div>
                     <div className="flex flex-wrap gap-2">
                       {competencies.map((skill, idx) => (
                         <span
                           key={idx}
-                          className="px-3 py-1 rounded-lg text-xs font-mono bg-white/[0.04] border border-white/[0.08] text-[#E4E4E7]"
+                          className="px-3 py-1 rounded-lg text-xs font-sans font-medium bg-white/[0.04] border border-white/[0.08] text-[#E4E4E7]"
                         >
                           {skill}
                         </span>
@@ -299,12 +299,12 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
                   </div>
                 )}
 
-                {/* Credential ID Monospace Badge */}
+                {/* Credential ID Badge */}
                 {credential.credentialId && (
-                  <div className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.07] flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                  <div className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.07] flex flex-wrap items-center justify-between gap-2 text-xs font-sans">
                     <div className="space-y-0.5">
-                      <span className="text-[10px] text-[#71717A] uppercase tracking-wider block">
-                        AUTHENTIC CREDENTIAL IDENTIFIER
+                      <span className="text-[11px] text-[#71717A] uppercase tracking-wider block">
+                        Credential Identifier
                       </span>
                       <span className="text-[#F5F5F7] font-semibold tracking-wide break-all">
                         {credential.credentialId}
@@ -313,13 +313,13 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
                   </div>
                 )}
 
-                {/* Forage / JPMorgan Verification Codes Disclosure */}
+                {/* Verification Codes Disclosure */}
                 {hasVerificationCodes && (
                   <div className="rounded-xl border border-white/[0.07] overflow-hidden bg-white/[0.02]">
                     <button
                       onClick={() => setShowVerificationCodes(!showVerificationCodes)}
                       aria-expanded={showVerificationCodes}
-                      className="w-full px-4 py-2.5 flex items-center justify-between text-xs font-mono text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
+                      className="w-full px-4 py-2.5 flex items-center justify-between text-xs font-sans text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
                     >
                       <div className="flex items-center gap-2">
                         <Lock className="w-3.5 h-3.5 text-indigo-400" />
@@ -334,7 +334,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
                     </button>
 
                     {showVerificationCodes && (
-                      <div className="px-4 pb-3.5 pt-1 space-y-2 border-t border-white/[0.05] text-xs font-mono">
+                      <div className="px-4 pb-3.5 pt-1 space-y-2 border-t border-white/[0.05] text-xs font-sans">
                         {credential.enrolmentCode && (
                           <div className="flex flex-wrap items-baseline justify-between gap-2">
                             <span className="text-[#71717A]">Enrolment Code:</span>
@@ -356,7 +356,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
 
             {/* Footer Actions: Source Verification / Document View & Close */}
             <div className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 py-4 border-t border-white/[0.08] shrink-0 bg-white/[0.02]">
-              <div className="flex items-center gap-1.5 text-xs font-mono text-[#71717A] hidden sm:flex">
+              <div className="flex items-center gap-1.5 text-xs font-sans text-[#71717A] hidden sm:flex">
                 <Award className="w-3.5 h-3.5 text-emerald-400" />
                 <span>Authentic certificate verified from institutional records</span>
               </div>

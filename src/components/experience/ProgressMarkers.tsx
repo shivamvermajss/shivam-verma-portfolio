@@ -13,7 +13,7 @@ export const ProgressMarkers: React.FC<ProgressMarkersProps> = ({ className }) =
   return (
     <div
       className={cn(
-        "p-4 sm:p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] space-y-3",
+        "p-4 sm:p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] space-y-3 font-sans",
         className
       )}
       aria-label="Verified Career & Educational Progress Markers"
@@ -22,11 +22,11 @@ export const ProgressMarkers: React.FC<ProgressMarkersProps> = ({ className }) =
         <div className="flex items-center gap-2">
           <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
           <span className="text-metadata text-[11px] text-[#A1A1AA] tracking-wider uppercase font-semibold">
-            VERIFIED PROGRESS MARKERS
+            Verified Progress Markers
           </span>
         </div>
-        <span className="text-[10px] font-mono text-[#71717A] hidden sm:inline">
-          AUTHENTICATED ATTESTATIONS
+        <span className="text-xs font-sans text-[#71717A] hidden sm:inline">
+          Authenticated Attestations
         </span>
       </div>
 
@@ -44,7 +44,7 @@ export const ProgressMarkers: React.FC<ProgressMarkersProps> = ({ className }) =
               <div className="text-[11px] text-[#A1A1AA] truncate mt-0.5">
                 {marker.subtitle}
               </div>
-              <div className="text-[10px] font-mono text-indigo-300/80 mt-1">
+              <div className="text-[11px] font-sans text-indigo-300/80 mt-1">
                 {marker.period}
               </div>
             </div>

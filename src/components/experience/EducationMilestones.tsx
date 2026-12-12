@@ -23,8 +23,8 @@ export const EducationMilestones: React.FC<EducationMilestonesProps> = ({ classN
             Academic Foundation
           </h3>
         </div>
-        <span className="text-xs font-mono text-[#A1A1AA]">
-          COMPUTER SCIENCE & ENGINEERING
+        <span className="text-xs font-sans font-medium text-[#A1A1AA]">
+          Computer Science & Engineering
         </span>
       </div>
 
@@ -40,7 +40,7 @@ export const EducationMilestones: React.FC<EducationMilestonesProps> = ({ classN
               <article
                 aria-label={`${edu.degree} at ${edu.institution}`}
                 className={cn(
-                  "relative h-full rounded-[22px] p-5 sm:p-6 flex flex-col justify-between overflow-hidden",
+                  "relative h-full rounded-[22px] p-5 sm:p-6 flex flex-col justify-between overflow-hidden font-sans",
                   "glass-02 bg-[#0C0C12]/85 border border-white/[0.09] shadow-card",
                   "transition-all duration-300 ease-out hover:-translate-y-1 hover:border-indigo-500/40 hover:shadow-accent",
                   edu.isPrimary && "border-indigo-500/30 bg-[#0E0E18]/95 ring-1 ring-indigo-500/20"
@@ -49,13 +49,13 @@ export const EducationMilestones: React.FC<EducationMilestonesProps> = ({ classN
                 <div className="space-y-3">
                   {/* Top Row: Year & Score */}
                   <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-white/[0.06]">
-                    <span className="flex items-center gap-1 text-xs font-mono text-[#A1A1AA]">
+                    <span className="flex items-center gap-1 text-xs font-sans text-[#A1A1AA]">
                       <Calendar className="w-3.5 h-3.5 text-indigo-400" />
                       {edu.period}
                     </span>
 
                     <span className={cn(
-                      "px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold",
+                      "px-2.5 py-0.5 rounded-full text-xs font-sans font-semibold",
                       edu.isPrimary
                         ? "bg-indigo-950/60 text-indigo-200 border border-indigo-500/30"
                         : "bg-white/[0.04] text-[#E4E4E7] border border-white/[0.08]"
@@ -76,12 +76,12 @@ export const EducationMilestones: React.FC<EducationMilestonesProps> = ({ classN
                 </div>
 
                 {/* Bottom: Location */}
-                <div className="pt-3 mt-3 border-t border-white/[0.06] flex items-center justify-between text-xs font-mono text-[#71717A]">
+                <div className="pt-3 mt-3 border-t border-white/[0.06] flex items-center justify-between text-xs font-sans text-[#71717A]">
                   <span className="flex items-center gap-1">
                     <MapPin className="w-3.5 h-3.5 text-zinc-500" />
                     {edu.location}
                   </span>
-                  <span className="text-[10px] text-[#A1A1AA] uppercase tracking-wider">
+                  <span className="text-[11px] text-[#A1A1AA] uppercase tracking-wider">
                     {edu.scoreLabel}
                   </span>
                 </div>

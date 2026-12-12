@@ -17,9 +17,9 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ className 
   return (
     <section
       id="experience"
-      aria-label="Professional Experience & Verified Milestones"
+      aria-label="Professional Experience and Certifications"
       className={cn(
-        "relative w-full py-12 sm:py-16 md:py-18 lg:py-20 scroll-mt-28 md:scroll-mt-32 overflow-hidden",
+        "relative w-full py-12 sm:py-16 md:py-18 lg:py-20 scroll-mt-28 md:scroll-mt-32 overflow-hidden font-sans",
         className
       )}
     >
@@ -38,18 +38,17 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ className 
         <Reveal variant="fade-up">
           <div className="space-y-2.5 sm:space-y-3 max-w-2xl sm:max-w-3xl">
             <div className="flex items-center gap-2">
-              <Badge variant="accent" dot>
+              <Badge variant="accent" dot className="font-sans">
                 04 / EXPERIENCE
               </Badge>
             </div>
 
-            <h2 className="text-section-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F5F5F7]">
-              EXPERIENCE{" "}
-              <span className="gradient-accent-text font-extrabold">& CREDENTIALS</span>
+            <h2 className="text-section-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F5F5F7] font-sans">
+              EXPERIENCE
             </h2>
 
-            <p className="text-body text-sm sm:text-base text-[#A1A1AA] leading-relaxed max-w-2xl">
-              Professional experience, internships and verified milestones.
+            <p className="text-body text-sm sm:text-base text-gray-400 leading-relaxed max-w-2xl font-sans">
+              Hands-on full-stack internships, production API engineering, and industry certifications.
             </p>
           </div>
         </Reveal>
@@ -60,10 +59,9 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ className 
         {/* Subtle Section Divider */}
         <Divider gradient className="opacity-60" />
 
-        {/* Verified Credentials Subsection */}
+        {/* Certifications Sub-Row */}
         <CredentialsGrid />
       </Container>
     </section>
   );
 };
-
