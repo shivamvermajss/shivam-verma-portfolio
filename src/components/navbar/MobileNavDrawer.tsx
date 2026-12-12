@@ -96,7 +96,7 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation Menu"
-          className="fixed inset-0 z-40 lg:hidden"
+          className="fixed inset-0 z-40 md:hidden font-sans"
         >
           {/* Subtle Backdrop Blur Overlay */}
           <motion.div
@@ -131,7 +131,7 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
           >
             {/* Header / Status section */}
             <div className="flex items-center justify-between pb-3">
-              <span className="text-[11px] font-mono uppercase tracking-widest text-neutral-400">
+              <span className="text-xs font-sans font-semibold uppercase tracking-wider text-gray-400">
                 Navigation
               </span>
               <LiveStatusPill
@@ -190,10 +190,10 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
               <Button
                 variant="primary"
                 size="md"
-                href={resumeUrl || "/resume/Shivam_resume.pdf"}
+                href={resumeUrl || "/resume.pdf"}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full justify-center min-h-[44px] rounded-2xl font-semibold bg-gradient-to-b from-indigo-500/90 to-indigo-600/90 hover:from-indigo-400 hover:to-indigo-500 text-white border border-white/25 shadow-[0_4px_16px_rgba(99,102,241,0.35),inset_0_1px_0_rgba(255,255,255,0.4)] backdrop-blur-md"
+                className="w-full justify-center min-h-[44px] rounded-full font-sans font-medium bg-indigo-600 hover:bg-indigo-500 text-white border-0 shadow-none"
                 leftIcon={<FileText className="w-4 h-4 opacity-90" />}
                 onClick={handleResume}
                 aria-label="View Resume (PDF in new tab)"

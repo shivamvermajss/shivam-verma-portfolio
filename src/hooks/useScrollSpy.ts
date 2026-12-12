@@ -20,11 +20,30 @@ export function useScrollSpy(
     rootMargin = "-96px 0px -55% 0px",
   } = options;
 
-  const [activeSection, setActiveSection] = useState<string>(sectionIds[0] || "");
+  const [activeSection, setActiveSection] = useState<string>("");
   const isProgrammaticScroll = useRef(false);
   const scrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const idsKey = sectionIds.join(",");
   const thresholdKey = Array.isArray(threshold) ? threshold.join(",") : String(threshold);
+
+  // Smooth scroll back to top (Hero) and clear active nav state
+  const scrollToTop = useCallback(() => {
+    isProgrammaticScroll.current = true;
+    setActiveSection("");
+
+    if (scrollTimeoutRef.current) {
+      clearTimeout(scrollTimeoutRef.current);
+    }
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+
+    scrollTimeoutRef.current = setTimeout(() => {
+      isProgrammaticScroll.current = false;
+    }, 850);
+  }, []);
 
   // Smooth scroll handler that compensates for floating navbar height
   const scrollToSection = useCallback(
@@ -70,8 +89,9 @@ export function useScrollSpy(
       const scrollHeight = document.documentElement.scrollHeight;
       const clientHeight = document.documentElement.clientHeight;
 
-      if (scrollY < 50) {
-        setActiveSection(ids[0]);
+      // Clear active pill while at the top (Hero) of the page
+      if (scrollY < 200) {
+        setActiveSection("");
         return;
       }
 
@@ -100,6 +120,8 @@ export function useScrollSpy(
         setActiveSection(matchedId);
       } else if (intersectingOrdered.length > 0) {
         setActiveSection(intersectingOrdered[0]);
+      } else {
+        setActiveSection("");
       }
     };
 
@@ -153,5 +175,5 @@ export function useScrollSpy(
     };
   }, [idsKey, offset, rootMargin, thresholdKey]);
 
-  return { activeSection, scrollToSection, setActiveSection };
+  return { activeSection, scrollToSection, scrollToTop, setActiveSection };
 }

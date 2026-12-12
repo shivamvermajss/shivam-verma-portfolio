@@ -7,7 +7,6 @@ import { NavLinks } from "./NavLinks";
 import { LiveStatusPill } from "./LiveStatusPill";
 import { MobileNavToggle } from "./MobileNavToggle";
 import { MobileNavDrawer } from "./MobileNavDrawer";
-import { Button } from "@/components/primitives/Button";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 import { useScrollDirection } from "@/hooks/useScrollDirection";
 import { useReducedMotion } from "@/hooks/useMediaQuery";
@@ -28,11 +27,11 @@ export interface NavbarProps {
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
-  brandName = portfolioData.personal.name || "SHIVAM",
-  brandDescriptor = portfolioData.personal.title || "FULL STACK DEVELOPER",
+  brandName = portfolioData.personal.name || "Shivam Verma",
+  brandDescriptor = portfolioData.personal.title || "Full Stack Developer",
   availabilityText = portfolioData.personal.availability || "Available for Work",
   items = navigationItems,
-  resumeUrl = portfolioData.personal.resumeUrl || portfolioData.resume?.documentUrl || "/resume/Shivam_resume.pdf",
+  resumeUrl = portfolioData.personal.resumeUrl || portfolioData.resume?.documentUrl || "/resume.pdf",
   onResumeClick,
   className,
 }) => {
@@ -40,24 +39,25 @@ export const Navbar: React.FC<NavbarProps> = ({
   const toggleButtonRef = useRef<HTMLButtonElement | null>(null);
 
   const sectionIds = useMemo(() => items.map((item) => item.id), [items]);
-  const { activeSection, scrollToSection } = useScrollSpy(sectionIds, {
+  const { activeSection, scrollToSection, scrollToTop } = useScrollSpy(sectionIds, {
     offset: 90,
   });
   const { isScrolled } = useScrollDirection({ threshold: 20 });
   const prefersReducedMotion = useReducedMotion();
 
+  const handleBrandClick = () => {
+    setIsMobileMenuOpen(false);
+    scrollToTop();
+  };
+
   const handleContactClick = () => {
     scrollToSection("contact");
   };
 
-  const handleResume = (e?: React.MouseEvent) => {
+  const handleResume = (e: React.MouseEvent) => {
     if (onResumeClick) {
-      if (e) e.preventDefault();
+      e.preventDefault();
       onResumeClick();
-    } else if (resumeUrl) {
-      window.open(resumeUrl, "_blank");
-    } else {
-      scrollToSection("contact");
     }
   };
 
@@ -65,7 +65,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     <>
       <header
         role="banner"
-        className="fixed top-0 inset-x-0 z-50 bg-gradient-to-b from-[#09090b] via-[#09090b]/95 to-transparent pt-4 pb-6 pointer-events-none"
+        className="fixed top-0 inset-x-0 z-50 bg-gradient-to-b from-[#09090b] via-[#09090b]/95 to-transparent pt-4 pb-6 pointer-events-none font-sans"
       >
         <motion.nav
           role="navigation"
@@ -81,22 +81,22 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Floating Pill Outer Glass Shell */}
           <div
             className={cn(
-              "relative flex items-center justify-between px-3 py-1.5 md:px-3.5 md:py-2 rounded-full transition-all duration-300",
+              "relative flex items-center justify-between gap-2 px-3 py-1.5 md:px-3.5 md:py-2 rounded-full transition-all duration-300",
               "bg-[#0a0a0c]/95 backdrop-blur-xl border border-white/10 shadow-[0_12px_36px_rgba(0,0,0,0.85),inset_0_1px_1px_rgba(255,255,255,0.14)]",
               isScrolled && "bg-[#0a0a0c]/98 border-white/15 shadow-[0_16px_40px_rgba(0,0,0,0.95)]"
             )}
           >
-            {/* Left Zone: Brand / Monogram */}
-            <div className="flex items-center gap-3 min-w-0 shrink">
+            {/* Left Zone: Brand / SV Monogram */}
+            <div className="flex items-center min-w-0 shrink">
               <NavBrand
                 name={brandName}
                 descriptor={brandDescriptor}
-                onClick={() => scrollToSection(items[0]?.id || "about")}
+                onClick={handleBrandClick}
               />
             </div>
 
-            {/* Middle Zone: Desktop Navigation Links (Visible on >= 1024px) */}
-            <div className="hidden lg:flex items-center">
+            {/* Middle Zone: Navigation Links (Collapsed below md) */}
+            <div className="hidden md:flex items-center shrink-0">
               <NavLinks
                 items={items}
                 activeId={activeSection}
@@ -104,36 +104,30 @@ export const Navbar: React.FC<NavbarProps> = ({
               />
             </div>
 
-            {/* Right Zone: Live Status & Resume CTA (Desktop) + Mobile Toggle */}
-            <div className="flex items-center gap-2.5 shrink-0">
-              {/* Live Status Pill (Hidden on mobile/tablet, full on desktop >= 1024px) */}
-              <div className="hidden lg:block">
-                <LiveStatusPill
-                  statusText={availabilityText}
-                  onClick={handleContactClick}
-                />
-              </div>
+            {/* Right Zone: Inline Status + Resume CTA + Mobile Menu Toggle */}
+            <div className="flex items-center gap-2 shrink-0">
+              {/* Borderless Inline Availability Status */}
+              <LiveStatusPill
+                statusText={availabilityText}
+                onClick={handleContactClick}
+                className="hidden sm:inline-flex md:hidden lg:inline-flex items-center gap-2 text-xs font-sans font-medium text-emerald-400 mr-2"
+              />
 
-              {/* Resume Action Button (Desktop only >= 1024px) */}
-              <div className="hidden lg:block">
-                <Button
-                  variant="primary"
-                  size="sm"
-                  isMagnetic
-                  href={resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  leftIcon={<FileText className="w-3.5 h-3.5 opacity-90" />}
-                  onClick={handleResume}
-                  aria-label="View Resume (PDF in new tab)"
-                  className="rounded-full px-3.5 h-8 text-[12px] font-semibold bg-gradient-to-b from-indigo-500/90 to-indigo-600/90 hover:from-indigo-400 hover:to-indigo-500 text-white border border-white/25 shadow-[0_4px_16px_rgba(99,102,241,0.35),inset_0_1px_0_rgba(255,255,255,0.4)] backdrop-blur-md transition-all duration-200"
-                >
-                  Resume
-                </Button>
-              </div>
+              {/* Primary Resume CTA */}
+              <a
+                href={resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={onResumeClick ? handleResume : undefined}
+                aria-label="View Resume (PDF in new tab)"
+                className="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white font-sans font-medium text-xs px-4 py-2 rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 shrink-0"
+              >
+                <FileText className="w-3.5 h-3.5 opacity-90 shrink-0" aria-hidden="true" />
+                <span>Resume</span>
+              </a>
 
-              {/* Mobile / Tablet Menu Toggle Button (Visible on < 1024px) */}
-              <div className="lg:hidden">
+              {/* Mobile Menu Toggle Button */}
+              <div className="md:hidden">
                 <MobileNavToggle
                   ref={toggleButtonRef}
                   isOpen={isMobileMenuOpen}
@@ -154,7 +148,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         onSelect={scrollToSection}
         statusText={availabilityText}
         resumeUrl={resumeUrl}
-        onResumeClick={handleResume}
+        onResumeClick={onResumeClick}
         triggerRef={toggleButtonRef}
       />
     </>
