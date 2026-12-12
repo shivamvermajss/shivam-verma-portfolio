@@ -14,8 +14,8 @@ export interface SkillBentoGridProps {
 
 export const SkillBentoGrid: React.FC<SkillBentoGridProps> = ({ className }) => {
   return (
-    <div className={cn("space-y-5 sm:space-y-6 lg:space-y-7", className)}>
-      {/* Primary Asymmetric Bento Grid */}
+    <div className={cn("space-y-6 sm:space-y-8 font-sans", className)}>
+      {/* Balanced Bento Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 items-stretch">
         {/* 1. Core Full-Stack Anchor Card (Col-span 2 on desktop) */}
         <div className="col-span-1 md:col-span-2 lg:col-span-2">
@@ -24,13 +24,13 @@ export const SkillBentoGrid: React.FC<SkillBentoGridProps> = ({ className }) => 
           </Reveal>
         </div>
 
-        {/* 2. Languages Card */}
+        {/* 2. Programming Languages Card */}
         <div className="col-span-1">
           <Reveal variant="fade-up" delay={0.08} className="h-full">
             <SkillCard
               category={skillsData.languages}
               badgeVariant="accent"
-              spotlightColor="rgba(99, 102, 241, 0.16)"
+              spotlightColor="rgba(139, 92, 246, 0.16)"
             />
           </Reveal>
         </div>
@@ -68,7 +68,7 @@ export const SkillBentoGrid: React.FC<SkillBentoGridProps> = ({ className }) => 
           </Reveal>
         </div>
 
-        {/* 6. Database & Storage */}
+        {/* 6. Databases & Storage */}
         <div className="col-span-1">
           <Reveal variant="fade-up" delay={0.16} className="h-full">
             <SkillCard
@@ -85,7 +85,7 @@ export const SkillBentoGrid: React.FC<SkillBentoGridProps> = ({ className }) => 
             <SkillCard
               category={skillsData.tools}
               badgeVariant="default"
-              spotlightColor="rgba(161, 161, 170, 0.12)"
+              spotlightColor="rgba(168, 85, 247, 0.12)"
             />
           </Reveal>
         </div>
@@ -95,29 +95,28 @@ export const SkillBentoGrid: React.FC<SkillBentoGridProps> = ({ className }) => 
           <Reveal variant="fade-up" delay={0.2} className="h-full">
             <SkillCard
               category={skillsData.coreCS}
-              badgeVariant="outline"
+              badgeVariant="default"
               spotlightColor="rgba(139, 92, 246, 0.14)"
             />
           </Reveal>
         </div>
       </div>
 
-      {/* Interactive Technology Constellation */}
+      {/* Interactive Architecture Constellation */}
       <Reveal variant="fade-up" delay={0.22}>
-        <div className="space-y-2">
-          <div className="flex items-center justify-between px-1">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse" />
-              <span className="text-metadata text-[11px] text-[#A1A1AA] tracking-wider font-semibold">
-                ARCHITECTURE CONSTELLATION
-              </span>
-            </div>
-            <span className="text-[10.5px] font-mono text-[#71717A] hidden sm:inline">
-              MERN × REST × SOCKETS
-            </span>
+        <div className="space-y-3">
+          <div className="flex items-center gap-2 px-1">
+            <span className="w-2 h-2 rounded-full bg-purple-400 animate-pulse" aria-hidden="true" />
+            <h3 className="text-xs font-semibold tracking-wider uppercase text-gray-400 font-sans">
+              Architecture Constellation
+            </h3>
           </div>
 
           <TechConstellation />
+
+          <p className="text-xs text-gray-500 font-sans text-center">
+            Hover nodes to trace full-stack architecture relationships
+          </p>
         </div>
       </Reveal>
     </div>

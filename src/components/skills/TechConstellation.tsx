@@ -1,9 +1,18 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { constellationNodes, ConstellationNode } from "@/data/skills";
 import { cn } from "@/lib/utils";
-import { Sparkles, Layers, Cpu, Database, Radio, Lock, Code2 } from "lucide-react";
+import {
+  Braces,
+  Cpu,
+  Database,
+  Layers,
+  Lock,
+  Radio,
+  Server,
+  Sparkles,
+} from "lucide-react";
 
 export interface TechConstellationProps {
   className?: string;
@@ -12,23 +21,31 @@ export interface TechConstellationProps {
 const getNodeIcon = (id: string) => {
   switch (id) {
     case "center-fullstack":
-      return <Cpu className="w-4 h-4 text-indigo-300 animate-pulse" />;
+      return <Cpu className="w-4 h-4 text-purple-200 shrink-0" />;
     case "node-react":
-      return <Layers className="w-3.5 h-3.5 text-indigo-400" />;
+      return <Layers className="w-3.5 h-3.5 text-indigo-400 shrink-0" />;
     case "node-node":
     case "node-express":
-      return <Code2 className="w-3.5 h-3.5 text-violet-400" />;
+      return <Server className="w-3.5 h-3.5 text-purple-400 shrink-0" />;
     case "node-mongo":
     case "node-sql":
-      return <Database className="w-3.5 h-3.5 text-blue-400" />;
+      return <Database className="w-3.5 h-3.5 text-blue-400 shrink-0" />;
     case "node-socket":
-      return <Radio className="w-3.5 h-3.5 text-emerald-400" />;
+      return <Radio className="w-3.5 h-3.5 text-emerald-400 shrink-0" />;
     case "node-jwt":
-      return <Lock className="w-3.5 h-3.5 text-purple-400" />;
+      return <Lock className="w-3.5 h-3.5 text-violet-400 shrink-0" />;
+    case "node-js":
+      return <Braces className="w-3.5 h-3.5 text-amber-400 shrink-0" />;
     default:
-      return <Sparkles className="w-3.5 h-3.5 text-indigo-300" />;
+      return <Sparkles className="w-3.5 h-3.5 text-purple-300 shrink-0" />;
   }
 };
+
+interface ConstellationEdge {
+  key: string;
+  from: ConstellationNode;
+  to: ConstellationNode;
+}
 
 export const TechConstellation: React.FC<TechConstellationProps> = ({ className }) => {
   const [activeNodeId, setActiveNodeId] = useState<string | null>(null);
@@ -36,17 +53,57 @@ export const TechConstellation: React.FC<TechConstellationProps> = ({ className 
   const activeNode = constellationNodes.find((n) => n.id === activeNodeId);
   const activeConnections = activeNode ? activeNode.connections : [];
 
+  const edges = useMemo<ConstellationEdge[]>(() => {
+    const nodeMap = new Map(constellationNodes.map((n) => [n.id, n]));
+    const seen = new Set<string>();
+    const result: ConstellationEdge[] = [];
+
+    for (const node of constellationNodes) {
+      for (const targetId of node.connections) {
+        const target = nodeMap.get(targetId);
+        if (!target) continue;
+
+        const key = [node.id, target.id].sort().join("--");
+        if (seen.has(key)) continue;
+        seen.add(key);
+
+        result.push({ key, from: node, to: target });
+      }
+    }
+
+    return result;
+  }, []);
+
   return (
     <div
+      onClick={(e) => {
+        if (e.target === e.currentTarget) {
+          setActiveNodeId(null);
+        }
+      }}
       className={cn(
-        "relative w-full h-[280px] sm:h-[320px] md:h-[350px] rounded-[24px] overflow-hidden",
-        "bg-[#08080D] border border-white/[0.1] flex items-center justify-center select-none shadow-card",
+        "relative w-full h-[310px] sm:h-[360px] md:h-[380px] rounded-2xl overflow-hidden font-sans",
+        "bg-[#0d0d11]/80 border border-white/5 flex items-center justify-center select-none",
+        "hover:border-purple-500/20 transition-all duration-300",
         className
       )}
       aria-label="Interactive Full-Stack Technology Constellation"
     >
-      {/* Ambient background glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.15)_0%,transparent_70%)] pointer-events-none" />
+      {/* Centered Ambient Purple & Blue Gradient Glow */}
+      <div
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.14)_0%,rgba(59,130,246,0.06)_45%,transparent_72%)] pointer-events-none"
+        aria-hidden="true"
+      />
+
+      {/* Subtle Architectural Orbital Rings */}
+      <div
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[180px] h-[180px] sm:w-[230px] sm:h-[230px] rounded-full border border-white/[0.04]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] sm:w-[420px] sm:h-[420px] rounded-full border border-white/[0.025]"
+        aria-hidden="true"
+      />
 
       {/* SVG Connection Lines */}
       <svg
@@ -54,51 +111,50 @@ export const TechConstellation: React.FC<TechConstellationProps> = ({ className 
         aria-hidden="true"
       >
         <defs>
-          <linearGradient id="lineGradActive" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#6366F1" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#8B5CF6" stopOpacity="0.95" />
+          <linearGradient id="constellationLineActive" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#A855F7" stopOpacity="0.95" />
+            <stop offset="50%" stopColor="#6366F1" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#3B82F6" stopOpacity="0.95" />
           </linearGradient>
-          <linearGradient id="lineGradDefault" x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient id="constellationLineDefault" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.16" />
             <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.08" />
           </linearGradient>
         </defs>
 
-        {constellationNodes.map((node) =>
-          node.connections.map((targetId) => {
-            const target = constellationNodes.find((n) => n.id === targetId);
-            if (!target) return null;
+        {edges.map(({ key, from, to }) => {
+          const isLineActive =
+            activeNodeId === from.id || activeNodeId === to.id;
+          const isDimmed = Boolean(activeNodeId) && !isLineActive;
 
-            // Only render line once per pair (e.g. node.id < targetId to avoid duplicates)
-            if (node.id > target.id) return null;
-
-            const isLineActive =
-              activeNodeId === node.id ||
-              activeNodeId === target.id ||
-              (activeNodeId === "center-fullstack" && (node.isCenter || target.isCenter));
-
-            return (
-              <line
-                key={`${node.id}-${target.id}`}
-                x1={`${node.x}%`}
-                y1={`${node.y}%`}
-                x2={`${target.x}%`}
-                y2={`${target.y}%`}
-                stroke={isLineActive ? "url(#lineGradActive)" : "url(#lineGradDefault)"}
-                strokeWidth={isLineActive ? 2.5 : 1.5}
-                strokeDasharray={isLineActive ? "none" : "4,4"}
-                className="transition-all duration-300 ease-out"
-              />
-            );
-          })
-        )}
+          return (
+            <line
+              key={key}
+              x1={`${from.x}%`}
+              y1={`${from.y}%`}
+              x2={`${to.x}%`}
+              y2={`${to.y}%`}
+              stroke={
+                isLineActive
+                  ? "url(#constellationLineActive)"
+                  : "url(#constellationLineDefault)"
+              }
+              strokeWidth={isLineActive ? 2.25 : 1.25}
+              strokeOpacity={isDimmed ? 0.25 : 1}
+              strokeDasharray={isLineActive ? "none" : "4,4"}
+              className="transition-all duration-300 ease-out"
+            />
+          );
+        })}
       </svg>
 
       {/* Interactive Constellation Nodes */}
       {constellationNodes.map((node) => {
         const isHovered = activeNodeId === node.id;
         const isConnectedToActive = activeConnections.includes(node.id);
-        const isCenter = node.isCenter;
+        const isDimmed =
+          Boolean(activeNodeId) && !isHovered && !isConnectedToActive;
+        const isCenter = Boolean(node.isCenter);
 
         return (
           <div
@@ -111,48 +167,72 @@ export const TechConstellation: React.FC<TechConstellationProps> = ({ className 
             tabIndex={0}
             role="button"
             aria-label={`${node.name} (${node.category})`}
+            aria-pressed={isHovered}
             onMouseEnter={() => setActiveNodeId(node.id)}
             onMouseLeave={() => setActiveNodeId(null)}
             onFocus={() => setActiveNodeId(node.id)}
             onBlur={() => setActiveNodeId(null)}
+            onClick={(e) => {
+              e.stopPropagation();
+              setActiveNodeId(node.id);
+            }}
             className={cn(
-              "absolute z-10 flex flex-col items-center justify-center gap-1.5",
+              "absolute z-10 flex flex-col items-center justify-center gap-1",
               "transition-all duration-200 cursor-pointer outline-none",
-              isHovered && "scale-110 z-20"
+              "focus-visible:ring-2 focus-visible:ring-purple-500/70 rounded-full",
+              isHovered && "scale-105 z-20",
+              isDimmed && "opacity-45"
             )}
           >
-            {/* Center Node / Outer Ring */}
-            <div
-              className={cn(
-                "flex items-center justify-center gap-2 rounded-full backdrop-blur-md transition-all duration-300",
-                isCenter
-                  ? "px-4 py-2 sm:px-5 sm:py-2.5 bg-indigo-950/95 border-2 border-indigo-500/80 shadow-[0_0_30px_rgba(99,102,241,0.5)] ring-4 ring-indigo-500/20"
-                  : "px-3 py-1.5 sm:px-3.5 sm:py-2 bg-[#12121D]/95 border border-white/[0.14] shadow-md hover:border-indigo-400 hover:bg-[#1A1A2E]",
-                isHovered && "border-indigo-400 bg-indigo-900/70 shadow-[0_0_24px_rgba(99,102,241,0.6)]",
-                isConnectedToActive && !isHovered && "border-indigo-500/50 bg-[#18182E] shadow-[0_0_16px_rgba(99,102,241,0.25)]"
+            {/* Node Pill */}
+            <div className="relative flex items-center justify-center">
+              {isCenter && (
+                <span
+                  className="pointer-events-none absolute -inset-2 rounded-full bg-gradient-to-r from-purple-500/35 via-indigo-500/30 to-blue-500/35 blur-md"
+                  aria-hidden="true"
+                />
               )}
-            >
-              {getNodeIcon(node.id)}
-              <span
+              <div
                 className={cn(
-                  "font-mono text-xs sm:text-[13px] tracking-tight",
-                  isCenter ? "font-bold text-white tracking-wider" : "font-semibold text-[#F5F5F7]",
-                  isHovered && "text-white font-bold"
+                  "relative flex items-center justify-center gap-1.5 sm:gap-2 rounded-full backdrop-blur-md transition-all duration-300 whitespace-nowrap",
+                  isCenter
+                    ? "px-3.5 py-1.5 sm:px-5 sm:py-2.5 bg-gradient-to-r from-purple-600/30 via-indigo-600/30 to-blue-600/30 border border-purple-400/50 shadow-[0_0_28px_rgba(139,92,246,0.42),0_0_16px_rgba(59,130,246,0.28)] ring-4 ring-purple-500/10"
+                    : "px-2.5 py-1 sm:px-3.5 sm:py-1.5 bg-[#12121a]/95 border border-white/10 shadow-md hover:border-purple-400/50 hover:bg-[#181826]",
+                  isHovered &&
+                    !isCenter &&
+                    "border-purple-400/70 bg-purple-950/60 shadow-[0_0_22px_rgba(139,92,246,0.4)]",
+                  isHovered &&
+                    isCenter &&
+                    "border-purple-300/75 shadow-[0_0_36px_rgba(139,92,246,0.6),0_0_20px_rgba(59,130,246,0.4)]",
+                  isConnectedToActive &&
+                    !isHovered &&
+                    "border-indigo-400/45 bg-[#171728] shadow-[0_0_16px_rgba(99,102,241,0.22)]"
                 )}
               >
-                {node.name}
-              </span>
+                {getNodeIcon(node.id)}
+                <span
+                  className={cn(
+                    "font-sans tracking-tight",
+                    isCenter
+                      ? "text-xs sm:text-sm font-semibold text-white"
+                      : "text-[11px] sm:text-[13px] font-medium text-gray-100",
+                    isHovered && "text-white font-semibold"
+                  )}
+                >
+                  {node.name}
+                </span>
+              </div>
             </div>
 
-            {/* Sub-label category */}
+            {/* Category Sub-Label */}
             <span
               className={cn(
-                "text-[10px] sm:text-[11px] font-mono tracking-wider uppercase font-medium transition-all duration-200",
+                "text-[10.5px] sm:text-xs font-sans font-medium transition-colors duration-200 whitespace-nowrap",
                 isHovered || isCenter
-                  ? "opacity-100 text-indigo-300 font-semibold"
+                  ? "text-purple-300"
                   : isConnectedToActive
-                  ? "opacity-90 text-indigo-300/80"
-                  : "opacity-75 text-[#A1A1AA]"
+                  ? "text-indigo-300/90"
+                  : "text-gray-400"
               )}
             >
               {node.category}
@@ -160,12 +240,6 @@ export const TechConstellation: React.FC<TechConstellationProps> = ({ className 
           </div>
         );
       })}
-
-      {/* Bottom Hint Strip */}
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/[0.1] text-[10.5px] font-mono text-[#A1A1AA] pointer-events-none hidden sm:flex items-center gap-1.5">
-        <Sparkles className="w-3 h-3 text-indigo-400" />
-        Hover nodes to trace full-stack architecture relationships
-      </div>
     </div>
   );
 };
