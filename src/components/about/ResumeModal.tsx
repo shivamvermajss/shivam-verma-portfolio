@@ -72,7 +72,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
 
   // Shared action-link styles
   const actionLinkBase = cn(
-    "inline-flex items-center justify-center gap-2 rounded-xl font-mono font-semibold text-xs",
+    "inline-flex items-center justify-center gap-2 rounded-xl font-sans font-medium text-xs",
     "min-h-[40px] sm:min-h-[38px] px-4 py-2.5",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-1 focus-visible:ring-offset-[#0D0D14]",
     "transition-all duration-150 select-none",
@@ -144,13 +144,13 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
 
                 <div className="min-w-0">
                   {/* Eyebrow */}
-                  <p className="text-[10px] font-mono font-semibold text-indigo-300 uppercase tracking-widest leading-none mb-0.5">
-                    {resume.label}
+                  <p className="text-[11px] font-sans font-semibold text-indigo-300 tracking-wide leading-none mb-0.5">
+                    Resume
                   </p>
                   {/* Accessible title */}
                   <h3
                     id="resume-modal-title"
-                    className="text-xs sm:text-[13px] font-mono font-bold text-[#F5F5F7] tracking-wide truncate leading-snug"
+                    className="text-sm font-sans font-bold text-[#F5F5F7] tracking-tight truncate leading-snug"
                   >
                     {resume.title}
                   </h3>
@@ -205,10 +205,10 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                     <FileText className="w-3 h-3 text-indigo-400/80" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
-                    <span className="block text-[9.5px] font-mono text-[#71717A] uppercase tracking-widest leading-none">
-                      PDF DOCUMENT
+                    <span className="block text-[11px] font-sans text-gray-400 leading-none">
+                      PDF Document
                     </span>
-                    <span className="block text-[11px] font-mono text-[#A1A1AA] truncate leading-snug mt-0.5">
+                    <span className="block text-xs font-sans text-gray-300 truncate leading-snug mt-0.5">
                       {downloadFilename}
                     </span>
                   </div>
@@ -233,7 +233,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                     )}
                   >
                     <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>OPEN IN NEW TAB</span>
+                    <span>Open in New Tab</span>
                   </a>
 
                   {/* Primary: Download PDF */}
@@ -253,7 +253,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                     )}
                   >
                     <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>DOWNLOAD PDF</span>
+                    <span>Download PDF</span>
                   </a>
                 </div>
               </div>

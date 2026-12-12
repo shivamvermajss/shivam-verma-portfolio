@@ -5,8 +5,6 @@ export * from "./IdentityCard";
 export * from "./EducationIdentityCard";
 export * from "./TechnicalFocusCard";
 export * from "./BentoTiltWrapper";
-export * from "./StoryAccordion";
-export * from "./StoryAccordionItem";
 export * from "./ExplorationCard";
 export * from "./ExplorationGrid";
 export * from "./ResumeDocumentViewer";

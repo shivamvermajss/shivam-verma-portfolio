@@ -12,12 +12,12 @@ export interface ExperienceTimelineProps {
 
 export const ExperienceTimeline: React.FC<ExperienceTimelineProps> = ({ className }) => {
   return (
-    <div className={cn("relative font-sans", className)}>
+    <div className={cn("relative overflow-hidden font-sans", className)}>
       {/* Vertical Timeline Rail & Cards */}
       <div className="relative pl-6 sm:pl-8 md:pl-10 space-y-6 sm:space-y-8">
         {/* Vertical Timeline Connector Line */}
         <div
-          className="absolute left-2.5 sm:left-3 top-6 bottom-6 w-[2px] bg-gradient-to-b from-indigo-500 via-purple-500/40 to-transparent"
+          className="absolute left-[11px] top-6 bottom-6 w-[2px] bg-gradient-to-b from-indigo-500 via-purple-500/40 to-transparent"
           aria-hidden="true"
         />
 

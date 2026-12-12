@@ -18,27 +18,27 @@ export interface ExplorationGridProps {
 export const ExplorationGrid: React.FC<ExplorationGridProps> = ({
   cards,
   heading = {
-    title: "WHAT I EXPLORE",
-    subtitle: "Areas that shape the way I build, design systems, and learn.",
+    title: "How I Build & Explore",
+    subtitle: "Core engineering principles behind how I design and ship software.",
   },
   className,
 }) => {
   return (
-    <div className={cn("space-y-2.5", className)}>
-      {/* Compact sub-section label */}
-      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-        <div className="flex items-center gap-1.5 text-[10.5px] font-mono text-indigo-300/90 font-semibold uppercase tracking-widest">
-          <Compass className="w-3 h-3 text-indigo-400/80 shrink-0" />
+    <div className={cn("space-y-3 pt-1 font-sans", className)}>
+      {/* Clean subsection header */}
+      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 px-0.5">
+        <div className="flex items-center gap-2 text-sm font-semibold text-white font-sans">
+          <Compass className="w-4 h-4 text-indigo-400 shrink-0" aria-hidden="true" />
           <span>{heading.title}</span>
         </div>
 
-        <p className="text-[11px] font-mono text-[#52525B]">
+        <p className="text-xs font-sans text-gray-400">
           {heading.subtitle}
         </p>
       </div>
 
-      {/* 2×2 compact grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-2 gap-2.5">
+      {/* 2x2 Engineering Principles Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-stretch">
         {cards.map((card) => (
           <ExplorationCard key={card.id} card={card} />
         ))}

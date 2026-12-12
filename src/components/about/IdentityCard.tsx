@@ -2,7 +2,6 @@
 
 import React from "react";
 import { BentoTiltWrapper } from "./BentoTiltWrapper";
-import { Badge } from "@/components/primitives/Badge";
 import { portfolioData } from "@/data/portfolioData";
 import { MapPin, Code2, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -38,7 +37,7 @@ export const IdentityCard: React.FC<IdentityCardProps> = ({
     >
       <article
         aria-label={`Developer Identity: ${personal.name}`}
-        className="relative h-full rounded-[24px] p-6 sm:p-7 flex flex-col justify-between overflow-hidden"
+        className="relative h-full rounded-[24px] p-6 sm:p-7 flex flex-col justify-between overflow-hidden font-sans"
       >
         {/* Subtle decorative atmosphere */}
         <div
@@ -49,14 +48,14 @@ export const IdentityCard: React.FC<IdentityCardProps> = ({
           aria-hidden="true"
         />
 
-        <div className="space-y-5">
-          {/* Header Row: Identity Monogram & Status Pill */}
-          <div className="flex items-center justify-between gap-3 pb-4 border-b border-white/[0.08]">
-            <div className="flex items-center gap-3">
-              {/* SV Monogram Badge with subtle scale on hover */}
+        <div className="space-y-4">
+          {/* Header Row: Monogram & Status Pill */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/[0.08]">
+            <div className="flex items-center gap-3.5">
+              {/* SV Monogram Badge */}
               <div
                 className={cn(
-                  "relative flex items-center justify-center w-12 h-12 rounded-2xl gradient-primary text-white font-bold text-base shadow-accent font-mono shrink-0 transition-transform duration-200",
+                  "relative flex items-center justify-center w-12 h-12 rounded-2xl gradient-primary text-white font-sans font-bold text-base shadow-accent shrink-0 transition-transform duration-200",
                   isActive && "scale-105"
                 )}
               >
@@ -71,67 +70,52 @@ export const IdentityCard: React.FC<IdentityCardProps> = ({
               </div>
 
               <div>
-                <span className="text-[10.5px] font-mono text-[#71717A] uppercase tracking-wider block">
-                  DEVELOPER IDENTITY
-                </span>
-                <span
+                <h3
                   className={cn(
-                    "text-xs font-mono font-semibold transition-colors duration-200",
-                    isActive ? "text-indigo-200" : isConnected ? "text-indigo-300" : "text-indigo-300/90"
+                    "font-sans text-xl sm:text-2xl font-bold tracking-tight transition-colors duration-200",
+                    isActive ? "text-white" : "text-[#F5F5F7]"
                   )}
                 >
-                  VERIFIED PROFILE
-                </span>
+                  {personal.name}
+                </h3>
+                <div className="flex items-center gap-1.5 text-sm font-semibold text-indigo-300 font-sans">
+                  <Code2 className="w-3.5 h-3.5 text-indigo-400 shrink-0" aria-hidden="true" />
+                  <span>{personal.title}</span>
+                </div>
               </div>
             </div>
 
-            <Badge
-              variant="success"
-              dot
-              size="sm"
+            <span
               className={cn(
-                "shrink-0 font-mono text-[10.5px] transition-all duration-200",
+                "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium font-sans bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 shrink-0 transition-all duration-200",
                 isActive && "border-emerald-500/40 shadow-[0_0_12px_rgba(34,197,94,0.2)]"
               )}
             >
-              {availabilityLabel.toUpperCase()}
-            </Badge>
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
+              <span>{availabilityLabel}</span>
+            </span>
           </div>
 
-          {/* Core Name & Title */}
-          <div className="space-y-1.5">
-            <h3
-              className={cn(
-                "text-2xl sm:text-3xl font-bold tracking-tight transition-colors duration-200",
-                isActive ? "text-white" : "text-[#F5F5F7]"
-              )}
-            >
-              {personal.name}
-            </h3>
-            <div className="flex items-center gap-2 text-sm sm:text-base font-semibold text-indigo-300">
-              <Code2 className="w-4 h-4 text-indigo-400 shrink-0" />
-              <span>{personal.title}</span>
-            </div>
-            <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed pt-1">
-              {personal.tagline}
-            </p>
-          </div>
+          {/* Subtitle */}
+          <p className="font-sans text-sm text-gray-300 leading-relaxed">
+            {personal.tagline}
+          </p>
         </div>
 
-        {/* Footer: Location & Stack Focus */}
-        <div className="pt-4 mt-5 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#71717A]">
-          <span className="flex items-center gap-1.5 text-[#A1A1AA]">
-            <MapPin className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+        {/* Footer: Location & Role */}
+        <div className="pt-4 mt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs font-sans text-gray-400">
+          <span className="flex items-center gap-1.5 text-gray-300">
+            <MapPin className="w-3.5 h-3.5 text-indigo-400 shrink-0" aria-hidden="true" />
             <span>{personal.location}</span>
           </span>
 
           <span
             className={cn(
-              "flex items-center gap-1 transition-colors duration-200",
-              isActive || isConnected ? "text-indigo-300" : "text-indigo-300/80"
+              "flex items-center gap-1.5 transition-colors duration-200",
+              isActive || isConnected ? "text-indigo-300" : "text-gray-300"
             )}
           >
-            <Sparkles className="w-3 h-3 text-indigo-400" />
+            <Sparkles className="w-3.5 h-3.5 text-indigo-400" aria-hidden="true" />
             <span>Full-Stack Engineer</span>
           </span>
         </div>

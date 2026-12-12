@@ -37,7 +37,7 @@ export const ResumeDocumentViewer: React.FC<ResumeDocumentViewerProps> = ({
       {isLoading && !hasError && (
         <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#070709]">
           <Loader2 className="w-6 h-6 text-indigo-400 animate-spin" aria-hidden="true" />
-          <p className="text-xs font-mono text-[#71717A] tracking-wider">
+          <p className="text-xs font-sans text-gray-400">
             Loading resume document…
           </p>
         </div>
@@ -89,7 +89,7 @@ export const ResumeDocumentViewer: React.FC<ResumeDocumentViewerProps> = ({
               aria-label="Open resume in a new browser tab"
               className={cn(
                 "w-full sm:w-auto inline-flex items-center justify-center gap-2",
-                "px-4 py-2.5 rounded-xl text-xs font-mono font-semibold",
+                "px-4 py-2.5 rounded-xl text-xs font-sans font-medium",
                 "text-[#A1A1AA] bg-white/[0.04] border border-white/[0.1]",
                 "hover:bg-indigo-500/10 hover:border-indigo-500/30 hover:text-indigo-200",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400",
@@ -106,7 +106,7 @@ export const ResumeDocumentViewer: React.FC<ResumeDocumentViewerProps> = ({
               aria-label={`Download ${downloadFilename}`}
               className={cn(
                 "w-full sm:w-auto inline-flex items-center justify-center gap-2",
-                "px-4 py-2.5 rounded-xl text-xs font-mono font-semibold",
+                "px-4 py-2.5 rounded-xl text-xs font-sans font-medium",
                 "text-white bg-indigo-600 border border-indigo-500/80",
                 "hover:bg-indigo-500",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300",

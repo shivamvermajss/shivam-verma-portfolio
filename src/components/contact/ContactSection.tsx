@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-// Inline SVG icons for GitHub and LinkedIn (no new package needed)
+// Inline SVG icons for GitHub and LinkedIn
 const GithubIcon: React.FC<{ className?: string }> = ({ className }) => (
   <svg
     viewBox="0 0 24 24"
@@ -50,16 +50,17 @@ const LinkedinIcon: React.FC<{ className?: string }> = ({ className }) => (
 );
 
 export const ContactSection: React.FC = () => {
-  const { personal, socials, resume } = portfolioData;
+  const { personal, socials } = portfolioData;
 
   const githubSocial = socials.find((s) => s.platform.toLowerCase() === "github");
   const linkedinSocial = socials.find((s) => s.platform.toLowerCase() === "linkedin");
 
-  // Availability text from data
   const availabilityLabel =
     typeof personal.availability === "string"
       ? personal.availability
       : personal.availability.label;
+
+  const phoneDisplay = personal.phone || "+91 9569222048";
 
   const [emailCopied, setEmailCopied] = useState(false);
 
@@ -69,7 +70,6 @@ export const ContactSection: React.FC = () => {
       setEmailCopied(true);
       setTimeout(() => setEmailCopied(false), 2000);
     } catch {
-      // Fallback: open mailto if clipboard fails
       window.location.href = `mailto:${personal.email}`;
     }
   };
@@ -78,7 +78,7 @@ export const ContactSection: React.FC = () => {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative w-full scroll-mt-28 md:scroll-mt-32 overflow-hidden"
+      className="relative w-full scroll-mt-28 md:scroll-mt-32 overflow-hidden font-sans"
     >
       {/* Subtle top atmosphere glow */}
       <div
@@ -97,19 +97,19 @@ export const ContactSection: React.FC = () => {
         {/* ── SECTION HEADER ────────────────────────────────────────── */}
         <Reveal variant="fade-up">
           <div className="mb-10 sm:mb-12 space-y-3">
-            <Badge variant="accent" dot>
-              06 / CONTACT & SIGNALS
+            <Badge variant="accent" dot className="font-sans">
+              06 / CONTACT
             </Badge>
 
             <h2
               id="contact-heading"
-              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-none text-[#F5F5F7]"
+              className="font-sans text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-none text-[#F5F5F7]"
             >
               LET&apos;S BUILD{" "}
               <span className="gradient-accent-text">SOMETHING USEFUL.</span>
             </h2>
 
-            <p className="max-w-xl text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
+            <p className="max-w-xl font-sans text-sm sm:text-base text-gray-400 leading-relaxed">
               Open to full-stack opportunities, collaborative engineering work,
               and meaningful projects where thoughtful systems matter.
             </p>
@@ -118,54 +118,55 @@ export const ContactSection: React.FC = () => {
 
         {/* ── MAIN CONTACT GRID ─────────────────────────────────────── */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
-
           {/* PRIMARY: Email Card */}
           <Reveal variant="fade-up" delay={0.04} className="md:col-span-7">
             <div
               className={cn(
-                "group relative rounded-2xl p-6 sm:p-7 h-full",
+                "group relative rounded-2xl p-6 sm:p-7 h-full flex flex-col justify-between font-sans",
                 "bg-[#0C0C14]/90 border border-white/[0.1]",
                 "hover:border-indigo-500/40 hover:bg-[#0E0E1A]/95",
                 "transition-all duration-200 ease-out",
                 "shadow-[0_1px_24px_rgba(0,0,0,0.3)]"
               )}
             >
-              {/* Card label */}
-              <div className="flex items-center gap-2 mb-4">
-                <div className="w-7 h-7 rounded-lg bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center shrink-0">
-                  <Mail className="w-3.5 h-3.5 text-indigo-400" aria-hidden="true" />
+              <div>
+                {/* Card label */}
+                <div className="flex items-center gap-2 mb-4">
+                  <div className="w-7 h-7 rounded-lg bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center shrink-0">
+                    <Mail className="w-3.5 h-3.5 text-indigo-400" aria-hidden="true" />
+                  </div>
+                  <span className="text-xs font-sans font-semibold text-indigo-300">
+                    Primary Contact
+                  </span>
                 </div>
-                <span className="text-[10.5px] font-mono font-semibold uppercase tracking-widest text-indigo-300/80">
-                  PRIMARY CONTACT
-                </span>
+
+                {/* Email address */}
+                <a
+                  href={`mailto:${personal.email}`}
+                  aria-label={`Send email to ${personal.email}`}
+                  className={cn(
+                    "block text-lg sm:text-xl font-sans font-bold text-[#F5F5F7] break-all mb-2",
+                    "hover:text-indigo-200 focus-visible:outline-none focus-visible:text-indigo-200",
+                    "transition-colors duration-150"
+                  )}
+                >
+                  {personal.email}
+                </a>
+
+                <p className="text-sm text-gray-400 font-sans mb-6">
+                  {phoneDisplay} · Open to Full-Stack &amp; SDE Roles
+                </p>
               </div>
-
-              {/* Email address */}
-              <a
-                href={`mailto:${personal.email}`}
-                aria-label={`Send email to ${personal.email}`}
-                className={cn(
-                  "block text-lg sm:text-xl font-mono font-bold text-[#F5F5F7] break-all mb-1.5",
-                  "hover:text-indigo-200 focus-visible:outline-none focus-visible:text-indigo-200",
-                  "transition-colors duration-150"
-                )}
-              >
-                {personal.email}
-              </a>
-
-              <p className="text-xs font-mono text-[#71717A] mb-6">
-                FULL STACK DEVELOPER · {personal.location.toUpperCase()}
-              </p>
 
               {/* Actions row */}
               <div className="flex flex-wrap gap-2.5">
-                {/* Primary: Email me — Apple VisionOS Luminous Button */}
+                {/* Primary: Email Me */}
                 <a
                   href={`mailto:${personal.email}`}
                   aria-label="Compose an email to Shivam Verma"
                   className={cn(
                     "inline-flex items-center gap-2 h-10 px-5 rounded-full",
-                    "text-xs font-mono font-semibold text-white",
+                    "text-sm font-sans font-medium text-white",
                     "bg-gradient-to-b from-indigo-500/85 via-indigo-600/90 to-purple-600/90",
                     "border border-white/25 border-t-white/40",
                     "shadow-[0_4px_18px_rgba(99,102,241,0.35),inset_0_1px_1px_rgba(255,255,255,0.45)]",
@@ -176,18 +177,18 @@ export const ContactSection: React.FC = () => {
                   )}
                 >
                   <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  EMAIL ME
+                  <span>Email Me</span>
                   <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 </a>
 
-                {/* Secondary: Copy email — Apple Frosted Glass Button */}
+                {/* Secondary: Copy Email */}
                 <button
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label={emailCopied ? "Email address copied" : "Copy email address to clipboard"}
                   className={cn(
-                    "inline-flex items-center gap-2 h-10 px-5 rounded-full",
-                    "text-xs font-mono font-semibold",
+                    "inline-flex items-center gap-2 h-10 px-5 rounded-full cursor-pointer",
+                    "text-sm font-sans font-medium",
                     "backdrop-blur-xl backdrop-saturate-[180%] transition-all duration-200",
                     "active:scale-[0.97]",
                     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500",
@@ -199,10 +200,10 @@ export const ContactSection: React.FC = () => {
                   {emailCopied ? (
                     <>
                       <Circle className="w-2 h-2 fill-emerald-400 text-emerald-400 shrink-0" aria-hidden="true" />
-                      COPIED
+                      <span>Copied</span>
                     </>
                   ) : (
-                    "COPY EMAIL"
+                    <span>Copy Email</span>
                   )}
                 </button>
               </div>
@@ -211,8 +212,7 @@ export const ContactSection: React.FC = () => {
 
           {/* SECONDARY: Availability + Location signals */}
           <Reveal variant="fade-up" delay={0.08} className="md:col-span-5">
-            <div className="flex flex-col gap-4 h-full">
-
+            <div className="flex flex-col gap-4 h-full font-sans">
               {/* Availability signal */}
               <div
                 className={cn(
@@ -221,23 +221,22 @@ export const ContactSection: React.FC = () => {
                   "hover:border-white/[0.14] transition-colors duration-200"
                 )}
               >
-                <span className="text-[10px] font-mono font-semibold uppercase tracking-widest text-[#71717A] block mb-2.5">
-                  AVAILABILITY
+                <span className="text-xs font-sans font-medium text-gray-400 block mb-2.5">
+                  Availability
                 </span>
 
                 <div className="flex items-center gap-2.5 mb-2">
-                  {/* Subtle static status indicator */}
                   <span className="relative flex h-2 w-2 shrink-0">
                     <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
                   </span>
-                  <span className="text-sm font-mono font-bold text-[#F5F5F7] uppercase tracking-wide">
-                    {availabilityLabel.toUpperCase()}
+                  <span className="text-base font-sans font-bold text-[#F5F5F7]">
+                    {availabilityLabel}
                   </span>
                 </div>
 
-                <p className="text-[11px] font-mono text-[#71717A]">
-                  FULL-STACK · MERN STACK
+                <p className="text-xs sm:text-sm font-sans text-gray-400">
+                  Full-Stack &amp; MERN Stack Roles
                 </p>
               </div>
 
@@ -249,13 +248,13 @@ export const ContactSection: React.FC = () => {
                   "hover:border-white/[0.14] transition-colors duration-200"
                 )}
               >
-                <span className="text-[10px] font-mono font-semibold uppercase tracking-widest text-[#71717A] block mb-2.5">
-                  LOCATION
+                <span className="text-xs font-sans font-medium text-gray-400 block mb-2.5">
+                  Location
                 </span>
                 <div className="flex items-center gap-2">
-                  <MapPin className="w-3.5 h-3.5 text-indigo-400/80 shrink-0" aria-hidden="true" />
-                  <span className="text-sm font-mono font-bold text-[#E4E4E7]">
-                    {personal.location}
+                  <MapPin className="w-4 h-4 text-indigo-400/90 shrink-0" aria-hidden="true" />
+                  <span className="text-sm sm:text-base font-sans font-semibold text-[#E4E4E7]">
+                    Noida, Uttar Pradesh, India
                   </span>
                 </div>
               </div>
@@ -265,8 +264,7 @@ export const ContactSection: React.FC = () => {
 
         {/* ── PROFESSIONAL LINKS ROW ─────────────────────────────────── */}
         <Reveal variant="fade-up" delay={0.12}>
-          <div className="mt-4 sm:mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-
+          <div className="mt-4 sm:mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 font-sans">
             {/* GitHub */}
             {githubSocial && (
               <a
@@ -277,26 +275,26 @@ export const ContactSection: React.FC = () => {
                 className={cn(
                   "group flex items-center justify-between gap-3 rounded-2xl p-4",
                   "bg-[#0C0C14]/90 border border-white/[0.08]",
-                  "hover:border-indigo-500/30 hover:bg-[#0E0E1A]/95",
+                  "hover:border-purple-500/30 hover:bg-[#0E0E1A]/95",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500",
-                  "transition-all duration-150 active:scale-[0.98]"
+                  "transition-all active:scale-[0.98]"
                 )}
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-8 h-8 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center shrink-0 group-hover:border-indigo-500/25 transition-colors">
-                    <GithubIcon className="w-4 h-4 text-[#A1A1AA] group-hover:text-indigo-200 transition-colors" />
+                  <div className="w-8 h-8 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center shrink-0 group-hover:border-purple-500/30 transition-colors">
+                    <GithubIcon className="w-4 h-4 text-gray-400 group-hover:text-indigo-200 transition-colors" />
                   </div>
                   <div className="min-w-0">
-                    <span className="text-[10px] font-mono text-[#71717A] uppercase tracking-widest block">
-                      GITHUB
+                    <span className="text-xs font-sans text-gray-400 block">
+                      GitHub
                     </span>
-                    <span className="text-xs font-mono font-semibold text-[#E4E4E7] truncate block group-hover:text-indigo-200 transition-colors">
+                    <span className="text-sm font-sans font-semibold text-[#E4E4E7] truncate block group-hover:text-indigo-200 transition-colors">
                       shivamvermajss
                     </span>
                   </div>
                 </div>
                 <ExternalLink
-                  className="w-3.5 h-3.5 text-[#52525B] group-hover:text-indigo-400 shrink-0 transition-colors"
+                  className="w-3.5 h-3.5 text-gray-500 group-hover:text-indigo-400 shrink-0 transition-colors"
                   aria-hidden="true"
                 />
               </a>
@@ -312,26 +310,26 @@ export const ContactSection: React.FC = () => {
                 className={cn(
                   "group flex items-center justify-between gap-3 rounded-2xl p-4",
                   "bg-[#0C0C14]/90 border border-white/[0.08]",
-                  "hover:border-indigo-500/30 hover:bg-[#0E0E1A]/95",
+                  "hover:border-purple-500/30 hover:bg-[#0E0E1A]/95",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500",
-                  "transition-all duration-150 active:scale-[0.98]"
+                  "transition-all active:scale-[0.98]"
                 )}
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-8 h-8 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center shrink-0 group-hover:border-indigo-500/25 transition-colors">
-                    <LinkedinIcon className="w-4 h-4 text-[#A1A1AA] group-hover:text-indigo-200 transition-colors" />
+                  <div className="w-8 h-8 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center shrink-0 group-hover:border-purple-500/30 transition-colors">
+                    <LinkedinIcon className="w-4 h-4 text-gray-400 group-hover:text-indigo-200 transition-colors" />
                   </div>
                   <div className="min-w-0">
-                    <span className="text-[10px] font-mono text-[#71717A] uppercase tracking-widest block">
-                      LINKEDIN
+                    <span className="text-xs font-sans text-gray-400 block">
+                      LinkedIn
                     </span>
-                    <span className="text-xs font-mono font-semibold text-[#E4E4E7] truncate block group-hover:text-indigo-200 transition-colors">
+                    <span className="text-sm font-sans font-semibold text-[#E4E4E7] truncate block group-hover:text-indigo-200 transition-colors">
                       Shivam Verma
                     </span>
                   </div>
                 </div>
                 <ExternalLink
-                  className="w-3.5 h-3.5 text-[#52525B] group-hover:text-indigo-400 shrink-0 transition-colors"
+                  className="w-3.5 h-3.5 text-gray-500 group-hover:text-indigo-400 shrink-0 transition-colors"
                   aria-hidden="true"
                 />
               </a>
@@ -339,44 +337,36 @@ export const ContactSection: React.FC = () => {
 
             {/* Resume */}
             <a
-              href={resume?.documentUrl ?? personal.resumeUrl ?? "/resume/Shivam_resume.pdf"}
+              href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="View or download Shivam Verma's resume — opens in new tab"
               className={cn(
                 "group flex items-center justify-between gap-3 rounded-2xl p-4",
                 "bg-[#0C0C14]/90 border border-white/[0.08]",
-                "hover:border-indigo-500/30 hover:bg-[#0E0E1A]/95",
+                "hover:border-purple-500/30 hover:bg-[#0E0E1A]/95",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500",
-                "transition-all duration-150 active:scale-[0.98]"
+                "transition-all active:scale-[0.98]"
               )}
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-8 h-8 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center shrink-0 group-hover:border-indigo-500/35 transition-colors">
-                  <FileText className="w-4 h-4 text-indigo-400/80 group-hover:text-indigo-300 transition-colors" />
+                <div className="w-8 h-8 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center shrink-0 group-hover:border-purple-500/35 transition-colors">
+                  <FileText className="w-4 h-4 text-indigo-400/90 group-hover:text-indigo-300 transition-colors" />
                 </div>
                 <div className="min-w-0">
-                  <span className="text-[10px] font-mono text-[#71717A] uppercase tracking-widest block">
-                    RESUME
+                  <span className="text-xs font-sans text-gray-400 block">
+                    Resume
                   </span>
-                  <span className="text-xs font-mono font-semibold text-[#E4E4E7] block group-hover:text-indigo-200 transition-colors">
+                  <span className="text-sm font-sans font-semibold text-[#E4E4E7] block group-hover:text-indigo-200 transition-colors">
                     View / Download
                   </span>
                 </div>
               </div>
               <ExternalLink
-                className="w-3.5 h-3.5 text-[#52525B] group-hover:text-indigo-400 shrink-0 transition-colors"
+                className="w-3.5 h-3.5 text-gray-500 group-hover:text-indigo-400 shrink-0 transition-colors"
                 aria-hidden="true"
               />
             </a>
-          </div>
-        </Reveal>
-
-        {/* ── FOOTER ATTRIBUTION LINE ────────────────────────────────── */}
-        <Reveal variant="fade-up" delay={0.16}>
-          <div className="mt-12 sm:mt-16 pt-6 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-[#52525B]">
-            <span>Obsidian Glass × Electric Indigo — Shivam Verma Portfolio</span>
-            <span>Built with Next.js · React · TypeScript</span>
           </div>
         </Reveal>
       </Container>

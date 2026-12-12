@@ -27,51 +27,34 @@ export const ExplorationCard: React.FC<ExplorationCardProps> = ({
 
   return (
     <Spotlight
-      color="rgba(99, 102, 241, 0.12)"
-      size={220}
-      className={cn("w-full h-full rounded-xl", className)}
+      color="rgba(99, 102, 241, 0.14)"
+      size={240}
+      className={cn("w-full h-full rounded-2xl", className)}
     >
       <article
         aria-label={`${card.title}: ${card.description}`}
         className={cn(
-          "group relative h-full rounded-xl p-3.5 flex flex-col justify-between overflow-hidden",
-          "glass-02 bg-[#0C0C12]/90 border border-white/[0.07] shadow-card",
-          "transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-indigo-500/25 hover:shadow-accent"
+          "group relative h-full rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 overflow-hidden font-sans",
+          "bg-[#0d0d11]/85 border border-white/[0.08] shadow-card",
+          "transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-indigo-500/30 hover:shadow-[0_0_24px_-8px_rgba(99,102,241,0.2)]"
         )}
       >
         <div className="space-y-2">
-          {/* Top Row: Icon + Title + Number */}
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5">
-              <Icon className="w-3 h-3 text-indigo-400/90 group-hover:text-indigo-300 transition-colors shrink-0" />
-              <h4 className="text-[11px] font-bold font-mono tracking-wider text-[#E4E4E7] group-hover:text-white uppercase transition-colors">
-                {card.title}
-              </h4>
+          {/* Top Row: Icon + Title */}
+          <div className="flex items-center gap-2.5">
+            <div className="w-7 h-7 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center shrink-0">
+              <Icon className="w-3.5 h-3.5 text-indigo-400 group-hover:text-indigo-300 transition-colors" aria-hidden="true" />
             </div>
-            <span className="text-[9.5px] font-mono font-bold text-indigo-400/60 shrink-0">
-              {card.number}
-            </span>
+            <h4 className="font-sans text-sm font-bold text-white tracking-tight">
+              {card.title}
+            </h4>
           </div>
 
           {/* Description */}
-          <p className="text-[11px] text-[#71717A] leading-relaxed group-hover:text-[#A1A1AA] transition-colors">
+          <p className="font-sans text-xs sm:text-[13px] text-gray-400 leading-relaxed group-hover:text-gray-300 transition-colors">
             {card.description}
           </p>
         </div>
-
-        {/* Evidence tags — visually muted, supporting role only */}
-        {card.tags && card.tags.length > 0 && (
-          <div className="pt-2.5 mt-2 border-t border-white/[0.04] flex flex-wrap gap-1">
-            {card.tags.map((tag, idx) => (
-              <span
-                key={idx}
-                className="px-1.5 py-px rounded text-[9px] font-mono bg-white/[0.03] border border-white/[0.05] text-indigo-300/60 group-hover:text-indigo-300/80 transition-colors"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        )}
       </article>
     </Spotlight>
   );

@@ -15,8 +15,7 @@ export const CREDENTIAL_FILTERS: CredentialFilterOption[] = [
 
 /**
  * AUTHORITATIVE VERIFIED CREDENTIALS DATASET
- * Sourced directly from verified certificate documentation in public/certificates/.
- * Zero synthetic claims, fabricated credential IDs, or unbacked skills.
+ * Mapped directly to verified certificate PDFs in public/certificates/.
  */
 export const credentialsData: VerifiedCredential[] = [
   {
@@ -37,23 +36,27 @@ export const credentialsData: VerifiedCredential[] = [
   },
   {
     id: "infosys-python",
-    title: "Python Certification – Infosys Springboard",
+    title: "Python Programming Certification",
     issuer: "Infosys Springboard",
     issuerShort: "Infosys Springboard",
     recipient: "Shivam Verma",
     type: "Course Certification",
     category: "Course Certification",
     domain: "software-engineering",
-    date: "Certified",
+    completionDate: "May 16, 2024",
+    issueDate: "May 29, 2024",
+    date: "May 2024",
+    verificationUrl: "https://verify.onwingspan.com",
+    fileUrl: "/certificates/infosys.pdf",
     skills: ["Python", "Programming Fundamentals", "Problem Solving"],
     featured: false,
   },
   {
     id: "forage-jpmorgan-swe",
-    title: "Software Engineering Job Simulation – Forage",
+    title: "Software Engineering Job Simulation",
     issuer: "Forage",
     issuerOrganization: "JPMorgan Chase & Co.",
-    issuerShort: "Forage · JPMorgan Chase & Co.",
+    issuerShort: "Forage · JPMorgan Chase",
     type: "Certificate of Completion",
     category: "Job Simulation",
     domain: "software-engineering",

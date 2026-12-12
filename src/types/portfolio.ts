@@ -16,6 +16,7 @@ export interface PersonalDetails {
   bio: string;
   location: string;
   email: string;
+  phone?: string;
   availability: string | AvailabilityStatus;
   resumeUrl?: string;
 }

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { constructMetadata } from "@/lib/seo";
 import { BackgroundFoundation } from "@/components/primitives/BackgroundFoundation";
-import { CustomCursor } from "@/components/primitives/CustomCursor";
 import { Navbar, SkipLink } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 
@@ -26,7 +25,6 @@ export default function RootLayout({
       <body className="antialiased font-sans bg-[#070709] text-[#F5F5F7]">
         <BackgroundFoundation>
           <SkipLink />
-          <CustomCursor />
           <Navbar />
           {children}
           <Footer />
