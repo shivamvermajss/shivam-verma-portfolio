@@ -10,7 +10,7 @@ import { ContactSection } from "@/components/contact";
 
 export default function Home() {
   return (
-    <main id="main-content">
+    <main id="main-content" tabIndex={-1} className="focus:outline-none">
       {/* 1. Hero */}
       <Hero />
 

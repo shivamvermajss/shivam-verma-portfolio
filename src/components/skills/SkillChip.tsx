@@ -29,6 +29,8 @@ const getSkillIcon = (skill: SkillItem) => {
     switch (skill.id) {
       case "js":
         return <Braces className={cn(iconClasses, "text-amber-400")} />;
+      case "ts":
+        return <Braces className={cn(iconClasses, "text-blue-400")} />;
       case "java":
         return <Coffee className={cn(iconClasses, "text-orange-400")} />;
       case "python":

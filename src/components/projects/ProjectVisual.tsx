@@ -104,7 +104,7 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({
         {screenshotSrc ? (
           <div
             className={cn(
-              "relative mx-auto aspect-[9/18] rounded-[28px] overflow-hidden bg-[#09090b] shadow-2xl transition-transform duration-500 ease-out group-hover/mockup:scale-[1.02]",
+              "relative mx-auto aspect-[9/18] rounded-[28px] overflow-hidden bg-[#070709] shadow-2xl transition-transform duration-500 ease-out group-hover/mockup:scale-[1.02]",
               isLarge ? "h-[290px] sm:h-[315px]" : "h-[290px]"
             )}
           >

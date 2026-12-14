@@ -40,7 +40,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const sectionIds = useMemo(() => items.map((item) => item.id), [items]);
   const { activeSection, scrollToSection, scrollToTop } = useScrollSpy(sectionIds, {
-    offset: 90,
+    offset: 112,
+    rootMargin: "-112px 0px -55% 0px",
   });
   const { isScrolled } = useScrollDirection({ threshold: 20 });
   const prefersReducedMotion = useReducedMotion();
@@ -65,7 +66,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     <>
       <header
         role="banner"
-        className="fixed top-0 inset-x-0 z-50 bg-gradient-to-b from-[#09090b] via-[#09090b]/95 to-transparent pt-4 pb-6 pointer-events-none font-sans"
+        className="fixed top-0 inset-x-0 z-50 bg-gradient-to-b from-[#070709] via-[#070709]/95 to-transparent pt-4 pb-6 pointer-events-none font-sans"
       >
         <motion.nav
           role="navigation"

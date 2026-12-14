@@ -10,6 +10,7 @@ export interface SpotlightProps extends React.HTMLAttributes<HTMLDivElement> {
   color?: string;
   opacity?: number;
   disabled?: boolean;
+  allowOverflow?: boolean;
 }
 
 /**
@@ -27,6 +28,7 @@ export const Spotlight = React.forwardRef<HTMLDivElement, SpotlightProps>(
       color = "rgba(99, 102, 241, 0.15)",
       opacity = 0.8,
       disabled = false,
+      allowOverflow = false,
       ...props
     },
     forwardedRef
@@ -85,19 +87,27 @@ export const Spotlight = React.forwardRef<HTMLDivElement, SpotlightProps>(
             ...props.style,
           } as React.CSSProperties
         }
-        className={cn("relative overflow-hidden", className)}
+        className={cn(
+          "relative",
+          allowOverflow ? "overflow-visible" : "overflow-hidden",
+          className
+        )}
         {...props}
       >
         {/* Cursor-following radial spotlight overlay */}
         {isEnabled && (
           <div
-            className="pointer-events-none absolute -inset-px transition-opacity duration-200 ease-out z-10"
-            style={{
-              opacity: "var(--spotlight-opacity, 0)",
-              background: `radial-gradient(var(--spotlight-size, ${size}px) circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), var(--spotlight-color, ${color}), transparent 70%)`,
-            }}
+            className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] z-10"
             aria-hidden="true"
-          />
+          >
+            <div
+              className="pointer-events-none absolute -inset-px transition-opacity duration-200 ease-out"
+              style={{
+                opacity: "var(--spotlight-opacity, 0)",
+                background: `radial-gradient(var(--spotlight-size, ${size}px) circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), var(--spotlight-color, ${color}), transparent 70%)`,
+              }}
+            />
+          </div>
         )}
         {children}
       </div>

@@ -74,7 +74,7 @@ export const ImagifyMobileCard: React.FC<ImagifyMobileCardProps> = ({
           {/* Phone Outer Chassis (Brushed Titanium) */}
           <div
             className={cn(
-              "relative z-10 w-[215px] xs:w-[225px] sm:w-[235px] md:w-[240px] aspect-[851/1847]",
+              "relative z-10 w-[220px] sm:w-[235px] md:w-[240px] aspect-[851/1847]",
               "rounded-[38px] sm:rounded-[42px] p-[6.5px] sm:p-[7.5px]",
               "bg-gradient-to-b from-[#2E3043] via-[#151624] to-[#25273A]",
               "border border-white/20",
@@ -121,7 +121,6 @@ export const ImagifyMobileCard: React.FC<ImagifyMobileCardProps> = ({
                     src="/imagify.png"
                     alt={`${title} — Platform Mobile Preview`}
                     fill
-                    priority
                     sizes="(max-width: 640px) 235px, 260px"
                     className="object-cover object-top transition-transform duration-700 ease-out group-hover/phone:scale-[1.02]"
                   />

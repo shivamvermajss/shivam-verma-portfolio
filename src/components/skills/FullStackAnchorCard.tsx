@@ -17,12 +17,13 @@ export const FullStackAnchorCard: React.FC<FullStackAnchorCardProps> = ({ classN
     <Spotlight
       color="rgba(139, 92, 246, 0.16)"
       size={380}
-      className={cn("w-full h-full rounded-2xl", className)}
+      allowOverflow
+      className={cn("w-full h-full rounded-2xl hover:z-30 focus-within:z-30", className)}
     >
       <article
         aria-label="Core Full-Stack Development Competency"
         className={cn(
-          "relative flex flex-col h-full justify-start gap-4 overflow-hidden font-sans",
+          "relative flex flex-col h-full justify-start gap-4 overflow-visible font-sans",
           "bg-[#0d0d11]/80 border border-white/5 rounded-2xl p-5 sm:p-6",
           "hover:border-purple-500/20 hover:shadow-[0_0_30px_-10px_rgba(168,85,247,0.2)] transition-all duration-300"
         )}

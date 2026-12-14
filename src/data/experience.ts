@@ -20,6 +20,8 @@ export interface ExperienceItem {
   metrics?: ExperienceMetric[];
   technologies: string[];
   isFeatured?: boolean;
+  certificateUrl?: string;
+  certificateLabel?: string;
 }
 
 import type { VerifiedCredential } from "@/types/portfolio";
@@ -90,12 +92,13 @@ export const experienceData: ExperienceItem[] = [
     role: "Full Stack Developer Intern",
     location: "Remote",
     startDate: "September 2025",
-    endDate: "November 2025",
-    period: "Sep 2025 – Nov 2025",
+    endDate: "October 2025",
+    period: "Sep 2025 – Oct 2025",
     isCurrent: false,
     summary:
       "Developed full-stack web applications using the MERN stack, focusing on scalable RESTful APIs, secure JWT authentication, and backend query optimization.",
     responsibilities: [
+      "Developed full-stack web applications using the MERN stack, improving overall application performance by 25%.",
       "Designed and implemented RESTful APIs handling user authentication, data flow, and backend operations efficiently.",
       "Implemented JWT-based authentication and authorization ensuring secure access for 100+ users.",
       "Collaborated on real-world full-stack projects and optimized backend logic, reducing response latency by 30%.",
@@ -119,6 +122,8 @@ export const experienceData: ExperienceItem[] = [
     ],
     technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "REST APIs"],
     isFeatured: false,
+    certificateUrl: "/certificates/smartinternz.pdf",
+    certificateLabel: "View Certificate",
   },
 ];
 
@@ -133,8 +138,8 @@ export const educationData: EducationItem[] = [
     institution: "JSS Academy of Technical Education",
     degree: "B.Tech in Computer Science and Engineering",
     field: "Computer Science & Engineering",
-    period: "2022 – 2026",
-    startYear: "2022",
+    period: "2023 – 2026",
+    startYear: "2023",
     endYear: "2026",
     score: "7.77 CGPA",
     scoreLabel: "Cumulative GPA",
@@ -146,7 +151,7 @@ export const educationData: EducationItem[] = [
     institution: "Hewett Polytechnic Lucknow",
     degree: "Diploma in Electrical Engineering",
     field: "Electrical Engineering",
-    period: "2021 — 2023",
+    period: "2021 – 2023",
     startYear: "2021",
     endYear: "2023",
     score: "72%",
@@ -184,7 +189,7 @@ export const progressMarkers: ProgressMarker[] = [
     title: "Full Stack Developer Intern",
     subtitle: "SmartBridge & SmartInternz · Production APIs & Auth",
     category: "experience",
-    period: "Sep – Nov 2025",
+    period: "Sep – Oct 2025",
   },
   {
     id: "pm-3",

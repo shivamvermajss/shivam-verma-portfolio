@@ -18,14 +18,14 @@ export const SkillBentoGrid: React.FC<SkillBentoGridProps> = ({ className }) => 
       {/* Balanced Bento Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 items-stretch">
         {/* 1. Core Full-Stack Anchor Card (Col-span 2 on desktop) */}
-        <div className="col-span-1 md:col-span-2 lg:col-span-2">
+        <div className="relative col-span-1 md:col-span-2 lg:col-span-2 hover:z-30 focus-within:z-30">
           <Reveal variant="fade-up" delay={0.05} className="h-full">
             <FullStackAnchorCard />
           </Reveal>
         </div>
 
         {/* 2. Programming Languages Card */}
-        <div className="col-span-1">
+        <div className="relative col-span-1 hover:z-30 focus-within:z-30">
           <Reveal variant="fade-up" delay={0.08} className="h-full">
             <SkillCard
               category={skillsData.languages}
@@ -36,7 +36,7 @@ export const SkillBentoGrid: React.FC<SkillBentoGridProps> = ({ className }) => 
         </div>
 
         {/* 3. Frontend Engineering */}
-        <div className="col-span-1">
+        <div className="relative col-span-1 hover:z-30 focus-within:z-30">
           <Reveal variant="fade-up" delay={0.1} className="h-full">
             <SkillCard
               category={skillsData.frontend}
@@ -47,7 +47,7 @@ export const SkillBentoGrid: React.FC<SkillBentoGridProps> = ({ className }) => 
         </div>
 
         {/* 4. Backend & Systems */}
-        <div className="col-span-1">
+        <div className="relative col-span-1 hover:z-30 focus-within:z-30">
           <Reveal variant="fade-up" delay={0.12} className="h-full">
             <SkillCard
               category={skillsData.backend}
@@ -58,7 +58,7 @@ export const SkillBentoGrid: React.FC<SkillBentoGridProps> = ({ className }) => 
         </div>
 
         {/* 5. Real-Time Systems */}
-        <div className="col-span-1">
+        <div className="relative col-span-1 hover:z-30 focus-within:z-30">
           <Reveal variant="fade-up" delay={0.14} className="h-full">
             <SkillCard
               category={skillsData.realtime}
@@ -69,7 +69,7 @@ export const SkillBentoGrid: React.FC<SkillBentoGridProps> = ({ className }) => 
         </div>
 
         {/* 6. Databases & Storage */}
-        <div className="col-span-1">
+        <div className="relative col-span-1 hover:z-30 focus-within:z-30">
           <Reveal variant="fade-up" delay={0.16} className="h-full">
             <SkillCard
               category={skillsData.database}
@@ -80,7 +80,7 @@ export const SkillBentoGrid: React.FC<SkillBentoGridProps> = ({ className }) => 
         </div>
 
         {/* 7. Tools & Delivery */}
-        <div className="col-span-1">
+        <div className="relative col-span-1 hover:z-30 focus-within:z-30">
           <Reveal variant="fade-up" delay={0.18} className="h-full">
             <SkillCard
               category={skillsData.tools}
@@ -91,7 +91,7 @@ export const SkillBentoGrid: React.FC<SkillBentoGridProps> = ({ className }) => 
         </div>
 
         {/* 8. Core Computer Science */}
-        <div className="col-span-1">
+        <div className="relative col-span-1 hover:z-30 focus-within:z-30">
           <Reveal variant="fade-up" delay={0.2} className="h-full">
             <SkillCard
               category={skillsData.coreCS}
@@ -114,7 +114,7 @@ export const SkillBentoGrid: React.FC<SkillBentoGridProps> = ({ className }) => 
 
           <TechConstellation />
 
-          <p className="text-xs text-gray-500 font-sans text-center">
+          <p className="text-xs text-gray-400 font-sans text-center">
             Hover nodes to trace full-stack architecture relationships
           </p>
         </div>

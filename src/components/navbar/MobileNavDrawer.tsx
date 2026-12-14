@@ -72,20 +72,20 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
   const handleItemClick = (id: string) => {
     onSelect(id);
     onClose();
-    triggerRef?.current?.focus();
   };
 
   const handleResume = (e?: React.MouseEvent) => {
     if (onResumeClick) {
       if (e) e.preventDefault();
       onResumeClick();
-    } else if (resumeUrl) {
-      window.open(resumeUrl, "_blank");
-    } else {
+      onClose();
+      return;
+    }
+    if (!resumeUrl) {
+      if (e) e.preventDefault();
       onSelect("contact");
     }
     onClose();
-    triggerRef?.current?.focus();
   };
 
   return (
@@ -127,7 +127,7 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
                 : { opacity: 0, y: -12, scale: 0.98 }
             }
             transition={SPRING_PRESETS.responsive}
-            className="absolute top-18 left-3 right-3 max-w-lg mx-auto rounded-[28px] bg-[rgba(15,15,24,0.70)] backdrop-blur-2xl backdrop-saturate-[180%] p-5 sm:p-6 shadow-[0_24px_50px_rgba(0,0,0,0.8),inset_0_1px_1px_rgba(255,255,255,0.22)] border border-white/[0.14] border-t-white/[0.25] overflow-hidden"
+            className="absolute top-20 left-3 right-3 max-w-lg mx-auto rounded-[28px] bg-[rgba(15,15,24,0.70)] backdrop-blur-2xl backdrop-saturate-[180%] p-5 sm:p-6 shadow-[0_24px_50px_rgba(0,0,0,0.8),inset_0_1px_1px_rgba(255,255,255,0.22)] border border-white/[0.14] border-t-white/[0.25] overflow-hidden"
           >
             {/* Header / Status section */}
             <div className="flex items-center justify-between pb-3">
@@ -190,7 +190,7 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
               <Button
                 variant="primary"
                 size="md"
-                href={resumeUrl || "/resume.pdf"}
+                href={resumeUrl || "/resume/Shivam_resume.pdf"}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full justify-center min-h-[44px] rounded-full font-sans font-medium bg-indigo-600 hover:bg-indigo-500 text-white border-0 shadow-none"

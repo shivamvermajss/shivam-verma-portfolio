@@ -176,6 +176,12 @@ export const TechConstellation: React.FC<TechConstellationProps> = ({ className 
               e.stopPropagation();
               setActiveNodeId(node.id);
             }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setActiveNodeId((prev) => (prev === node.id ? null : node.id));
+              }
+            }}
             className={cn(
               "absolute z-10 flex flex-col items-center justify-center gap-1",
               "transition-all duration-200 cursor-pointer outline-none",

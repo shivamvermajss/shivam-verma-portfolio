@@ -57,7 +57,7 @@ export const HeroAtmosphere: React.FC<HeroAtmosphereProps> = ({
           loop
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           poster="/hero.png"
           disablePictureInPicture
           disableRemotePlayback

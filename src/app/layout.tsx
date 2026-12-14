@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { constructMetadata } from "@/lib/seo";
+import { generatePersonJsonLd } from "@/lib/jsonld";
+import { portfolioData } from "@/data/portfolioData";
 import { BackgroundFoundation } from "@/components/primitives/BackgroundFoundation";
 import { Navbar, SkipLink } from "@/components/navbar";
 import { Footer } from "@/components/footer";
@@ -12,6 +14,14 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL || "https://shivam-verma-portfolio-six.vercel.app";
+  const personJsonLd = generatePersonJsonLd(
+    portfolioData.personal,
+    portfolioData.socials.map((s) => s.url),
+    siteUrl
+  );
+
   return (
     <html lang="en" className="dark">
       <head>
@@ -23,6 +33,14 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased font-sans bg-[#070709] text-[#F5F5F7]">
+        {personJsonLd && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+            }}
+          />
+        )}
         <BackgroundFoundation>
           <SkipLink />
           <Navbar />

@@ -15,9 +15,9 @@ export function useScrollSpy(
   options: ScrollSpyOptions = {}
 ) {
   const {
-    offset = 100,
+    offset = 112,
     threshold = DEFAULT_THRESHOLD,
-    rootMargin = "-96px 0px -55% 0px",
+    rootMargin = "-112px 0px -55% 0px",
   } = options;
 
   const [activeSection, setActiveSection] = useState<string>("");

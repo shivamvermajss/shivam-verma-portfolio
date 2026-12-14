@@ -23,7 +23,7 @@ export const Footer: React.FC = () => {
     <footer
       id="footer"
       aria-label="Site footer"
-      className="relative w-full py-10 border-t border-white/10 bg-[#09090b] font-sans"
+      className="relative w-full py-10 border-t border-white/10 bg-[#070709] font-sans"
     >
       <Container>
         {/* 3-Column Compact Footer Grid */}
@@ -99,7 +99,7 @@ export const Footer: React.FC = () => {
               onClick={handleBackToTop}
               aria-label="Scroll back to top of page"
               className={cn(
-                "mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full",
+                "group mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full",
                 "bg-white/5 hover:bg-white/10 border border-white/10",
                 "text-xs font-sans font-medium text-gray-200 hover:text-white",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500",

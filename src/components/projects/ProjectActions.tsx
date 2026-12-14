@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Button } from "@/components/primitives/Button";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Mail } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const GithubIcon: React.FC<{ className?: string }> = ({ className }) => (
@@ -32,8 +32,6 @@ export interface ProjectActionsProps {
   projectTitle: string;
 }
 
-const DEFAULT_GITHUB_URL = "https://github.com/shivamvermajss?tab=repositories";
-
 export const ProjectActions: React.FC<ProjectActionsProps> = ({
   liveUrl,
   githubUrl,
@@ -44,16 +42,34 @@ export const ProjectActions: React.FC<ProjectActionsProps> = ({
   projectTitle,
 }) => {
   const hasLive = Boolean(liveUrl);
-  const resolvedGithubUrl = githubUrl || DEFAULT_GITHUB_URL;
+  const hasGithub = Boolean(githubUrl);
 
-  // Projects without a live demo URL render the clean primary View GitHub button only
-  if (!hasLive) {
+  // Neither live URL nor public repo URL available: offer direct inquiry instead of fake repo links
+  if (!hasLive && !hasGithub) {
+    return (
+      <div className={cn("flex flex-wrap items-center gap-2.5", className)}>
+        <Button
+          variant="secondary"
+          size={size}
+          href="#contact"
+          aria-label={`Request source code or demo details for ${projectTitle}`}
+          leftIcon={<Mail className="w-3.5 h-3.5" />}
+          className="font-sans"
+        >
+          Source on Request
+        </Button>
+      </div>
+    );
+  }
+
+  // Only repository URL exists (no live deployment): render primary View GitHub button
+  if (!hasLive && hasGithub) {
     return (
       <div className={cn("flex flex-wrap items-center gap-2.5", className)}>
         <Button
           variant="primary"
           size={size}
-          href={resolvedGithubUrl}
+          href={githubUrl}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`View GitHub repository for ${projectTitle}`}
@@ -81,18 +97,20 @@ export const ProjectActions: React.FC<ProjectActionsProps> = ({
         {liveDemoLabel}
       </Button>
 
-      <Button
-        variant="secondary"
-        size={size}
-        href={resolvedGithubUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`View GitHub repository for ${projectTitle}`}
-        leftIcon={<GithubIcon className="w-3.5 h-3.5" />}
-        className="font-sans"
-      >
-        {gitHubLabel}
-      </Button>
+      {hasGithub && (
+        <Button
+          variant="secondary"
+          size={size}
+          href={githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`View GitHub repository for ${projectTitle}`}
+          leftIcon={<GithubIcon className="w-3.5 h-3.5" />}
+          className="font-sans"
+        >
+          {gitHubLabel}
+        </Button>
+      )}
     </div>
   );
 };

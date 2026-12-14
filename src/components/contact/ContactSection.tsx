@@ -337,7 +337,7 @@ export const ContactSection: React.FC = () => {
 
             {/* Resume */}
             <a
-              href="/resume.pdf"
+              href={personal.resumeUrl || "/resume/Shivam_resume.pdf"}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="View or download Shivam Verma's resume — opens in new tab"

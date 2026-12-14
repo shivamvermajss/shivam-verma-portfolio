@@ -88,7 +88,7 @@ export const HeroContent: React.FC<HeroContentProps> = ({
           <Badge variant="accent" dot size="md">
             {personal.title.toUpperCase()}
           </Badge>
-          <span className="text-metadata text-[#71717A] tracking-widest hidden sm:inline-block font-mono text-[11px]">
+          <span className="text-metadata text-gray-400 tracking-widest hidden sm:inline-block font-sans text-[11px]">
             MERN · WEB APPLICATIONS · PRODUCTS
           </span>
         </div>
@@ -111,7 +111,7 @@ export const HeroContent: React.FC<HeroContentProps> = ({
         {/* Personal Identity Context Line */}
         <Reveal variant="fade-up" delay={0.24}>
           <div className="flex items-center gap-3 pt-1">
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-white font-display drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-white font-sans drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
               <span className="gradient-accent-text font-extrabold">I&apos;m Shivam — Full-Stack Developer</span>
             </h2>
             <span className="h-px w-12 bg-gradient-to-r from-indigo-500/40 to-transparent hidden sm:inline-block" />

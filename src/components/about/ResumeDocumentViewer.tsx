@@ -75,7 +75,7 @@ export const ResumeDocumentViewer: React.FC<ResumeDocumentViewerProps> = ({
             <h4 className="text-sm font-bold text-[#F5F5F7]">
               Resume Preview Unavailable
             </h4>
-            <p className="text-xs text-[#71717A] leading-relaxed">
+            <p className="text-xs text-gray-400 leading-relaxed">
               In-browser PDF preview is restricted on this browser. You can still open or download the document directly.
             </p>
           </div>

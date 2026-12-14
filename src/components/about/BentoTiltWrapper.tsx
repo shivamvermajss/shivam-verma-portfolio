@@ -106,9 +106,6 @@ export const BentoTiltWrapper = React.forwardRef<HTMLDivElement, BentoTiltWrappe
     return (
       <div
         ref={containerRef}
-        tabIndex={0}
-        role="region"
-        aria-label={`Bento card ${cardId || ""}`}
         onPointerMove={isInteractive ? handlePointerMove : undefined}
         onPointerEnter={isInteractive ? handlePointerEnter : undefined}
         onPointerLeave={isInteractive ? handlePointerLeave : undefined}

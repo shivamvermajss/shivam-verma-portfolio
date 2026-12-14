@@ -107,6 +107,15 @@ export const skillsData: Record<string, SkillCategory> = {
         description: "Async/await, closures, DOM & ES modules across all projects",
       },
       {
+        id: "ts",
+        name: "TypeScript",
+        category: "languages",
+        isCore: true,
+        level: 4,
+        levelLabel: "Primary",
+        description: "Strict static typing, interfaces & scalable React/Node codebases",
+      },
+      {
         id: "java",
         name: "Java (OOP)",
         category: "languages",
@@ -154,6 +163,13 @@ export const skillsData: Record<string, SkillCategory> = {
         isCore: true,
         usedInProjects: ["imagify", "quickchat", "threadly", "youtube-watch-party", "smart-meet"],
         description: "Component lifecycle, custom hooks & virtual DOM",
+      },
+      {
+        id: "nextjs",
+        name: "Next.js",
+        category: "frontend",
+        isCore: true,
+        description: "App Router, Server Components & full-stack web architecture",
       },
       {
         id: "redux",
@@ -338,6 +354,12 @@ export const skillsData: Record<string, SkillCategory> = {
         name: "PostgreSQL",
         category: "database",
         description: "ACID-compliant relational modeling, indexing & joins",
+      },
+      {
+        id: "firebase",
+        name: "Firebase",
+        category: "database",
+        description: "Authentication, Firestore real-time sync & cloud integrations",
       },
       {
         id: "cloudinary",

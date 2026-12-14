@@ -26,7 +26,7 @@ export const CredentialsGrid: React.FC<CredentialsGridProps> = ({ className }) =
               Verified Certifications & Simulations
             </h3>
             <p className="font-sans text-sm text-gray-400 max-w-2xl leading-relaxed">
-              Industry-recognized certifications in AI foundations, Python programming, and software engineering.
+              Industry-recognized certifications in AI foundations, cybersecurity, and software engineering.
             </p>
           </div>
         </div>

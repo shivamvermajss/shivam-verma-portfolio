@@ -32,7 +32,7 @@ export const NavLinks: React.FC<NavLinksProps> = ({
         const isHovered = hoveredId === item.id;
 
         return (
-          <div key={item.id} className="relative flex items-center justify-center">
+          <div key={item.id} role="listitem" className="relative flex items-center justify-center">
             {/* Smooth Shared Active Pill Layout Animation — Frosted Apple Glass Pill */}
             {isActive && (
               <motion.div

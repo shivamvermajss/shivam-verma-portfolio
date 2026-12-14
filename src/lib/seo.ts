@@ -8,34 +8,34 @@ export interface MetadataOptions {
 }
 
 export function constructMetadata({
-  title = "Developer Portfolio | Obsidian Glass & Editorial Tech",
-  description = "A premium modern developer portfolio and engineering product interface.",
-  image = "/og-image.png",
+  title = "Shivam Verma | Full Stack Developer (MERN & Real-Time Systems)",
+  description = "Full-stack software engineer specializing in the MERN stack, TypeScript, Next.js, scalable RESTful APIs, and real-time WebSocket architectures.",
+  image,
   noIndex = false,
 }: MetadataOptions = {}): Metadata {
+  const images = image ? [{ url: image }] : undefined;
+
   return {
     title,
     description,
     openGraph: {
       title,
       description,
-      images: [
-        {
-          url: image,
-        },
-      ],
+      ...(images ? { images } : {}),
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [image],
+      ...(images ? { images } : {}),
     },
     robots: {
       index: !noIndex,
       follow: !noIndex,
     },
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://localhost:3000"),
+    metadataBase: new URL(
+      process.env.NEXT_PUBLIC_SITE_URL || "https://shivam-verma-portfolio-six.vercel.app"
+    ),
   };
 }

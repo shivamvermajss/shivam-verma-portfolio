@@ -215,7 +215,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                 </div>
 
                 {/* Right: Action buttons — stacked on mobile, inline on sm+ */}
-                <div className="flex flex-col xs:flex-row sm:flex-row items-stretch xs:items-center sm:items-center gap-2.5 w-full sm:w-auto">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto">
 
                   {/* Secondary: Open in New Tab */}
                   <a
@@ -229,7 +229,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                       "backdrop-blur-xl backdrop-saturate-[180%] shadow-[0_4px_16px_rgba(0,0,0,0.3),inset_0_1px_1px_rgba(255,255,255,0.25)]",
                       "active:scale-[0.97]",
                       // On mobile, stretch full width; sm+ auto-width
-                      "w-full xs:w-auto sm:w-auto"
+                      "w-full sm:w-auto"
                     )}
                   >
                     <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -249,7 +249,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                       "shadow-[0_4px_18px_rgba(99,102,241,0.35),inset_0_1px_1px_rgba(255,255,255,0.45)]",
                       "backdrop-blur-xl backdrop-saturate-150 hover:brightness-110",
                       "active:scale-[0.97]",
-                      "w-full xs:w-auto sm:w-auto"
+                      "w-full sm:w-auto"
                     )}
                   >
                     <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

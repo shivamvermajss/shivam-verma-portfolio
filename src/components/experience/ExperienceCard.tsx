@@ -10,6 +10,8 @@ import {
   ShieldCheck,
   Zap,
   CheckCircle2,
+  Award,
+  ArrowUpRight,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -150,21 +152,37 @@ export const ExperienceCard: React.FC<ExperienceCardProps> = ({ item, className 
           </div>
         )}
 
-        {/* Applied Technologies */}
-        <div className="pt-4 border-t border-white/[0.08] space-y-2.5">
-          <div className="font-sans text-xs font-semibold uppercase tracking-wider text-gray-400">
-            Technologies Applied
+        {/* Applied Technologies & Optional Verified Certificate */}
+        <div className="pt-4 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-2.5">
+            <div className="font-sans text-xs font-semibold uppercase tracking-wider text-gray-400">
+              Technologies Applied
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {item.technologies.map((tech) => (
+                <span
+                  key={tech}
+                  className="font-sans text-xs font-medium text-gray-200 bg-white/[0.04] border border-white/10 px-2.5 py-1 rounded-md hover:border-indigo-400/30 hover:bg-white/[0.08] transition-colors"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
           </div>
-          <div className="flex flex-wrap gap-2">
-            {item.technologies.map((tech) => (
-              <span
-                key={tech}
-                className="font-sans text-xs font-medium text-gray-200 bg-white/[0.04] border border-white/10 px-2.5 py-1 rounded-md hover:border-indigo-400/30 hover:bg-white/[0.08] transition-colors"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
+
+          {item.certificateUrl && (
+            <a
+              href={item.certificateUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View internship certificate for ${item.company}`}
+              className="inline-flex items-center gap-1.5 self-start sm:self-end bg-white/5 hover:bg-white/10 border border-white/10 rounded-full px-3.5 py-1.5 text-xs font-sans font-medium text-gray-200 hover:text-white transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            >
+              <Award className="w-3.5 h-3.5 text-indigo-400 shrink-0" aria-hidden="true" />
+              <span>{item.certificateLabel || "View Certificate"}</span>
+              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            </a>
+          )}
         </div>
       </article>
     </Spotlight>
